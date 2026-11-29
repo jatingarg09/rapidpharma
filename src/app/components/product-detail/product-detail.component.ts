@@ -134,6 +134,7 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
         seller: {
           '@type': 'Organization',
           name: 'Rapid Pharmaceuticals',
+          '@id': 'https://www.rapidpharmaceuticals.in/#organization',
           url: 'https://www.rapidpharmaceuticals.in',
         },
         hasMerchantReturnPolicy: {
@@ -143,7 +144,7 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
             'https://schema.org/MerchantReturnFiniteReturnWindow',
           merchantReturnDays: 7,
           returnMethod: 'https://schema.org/ReturnByMail',
-          returnFees: 'https://schema.org/FreeReturn',
+          returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
         },
         shippingDetails: {
           '@type': 'OfferShippingDetails',
@@ -220,6 +221,7 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
     const organizationSchema = {
       '@context': 'https://schema.org/',
       '@type': 'Organization',
+      '@id': 'https://www.rapidpharmaceuticals.in/#organization',
       name: 'Rapid Pharmaceuticals',
       url: 'https://www.rapidpharmaceuticals.in',
       logo: 'https://www.rapidpharmaceuticals.in/rapidlogo.jpeg',
