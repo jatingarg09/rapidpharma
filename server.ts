@@ -39,7 +39,13 @@ server.get('*', async (req, res, next) => {
   try {
     const html = await commonEngine.render({
       bootstrap,
-      document: template,
+      document:
+        req.path === '/'
+          ? template
+          : template.replace(
+              /<link\b[^>]*\bhref=["']\/slide1\.webp["'][^>]*>/gi,
+              '',
+            ),
       url: req.originalUrl,
       publicPath: distFolder,
       providers: [{ provide: APP_BASE_HREF, useValue: req.baseUrl }],
