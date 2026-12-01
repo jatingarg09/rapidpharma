@@ -127,6 +127,12 @@
   margin-bottom: 1.5rem;
 }
 
+.overview-text a {
+  color: var(--cyan);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
 .overview-text strong {
   color: var(--navy);
   font-weight: 700;
@@ -296,6 +302,15 @@
 
 .cert-badge:hover {
   transform: scale(1.08) rotate(3deg);
+}
+
+.certification-note {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 2rem auto 0;
+  max-width: 800px;
 }
 
 /* Responsive Design */
