@@ -957,8 +957,7 @@ export const products: Product[] = [
     activeIngredient: 'Cholecalciferol 60000 IU',
     strength: '60000 IU per capsule',
     dosage:
-      'One capsule once weekly with milk or main meal for 8-12 weeks, or as prescribed by physician',
-
+      'Take as prescribed by a healthcare professional. The dosage, frequency and duration depend on individual vitamin D levels and clinical requirements.',
     uses: [
       'Vitamin D deficiency treatment',
       'Bone health and osteoporosis prevention',
@@ -1009,7 +1008,8 @@ export const products: Product[] = [
       },
       {
         question: 'What is the standard recommended daily dose of D3NOW?',
-        answer: '1 tablet daily or as prescribed',
+        answer:
+          'D3NOW contains 60,000 IU of Vitamin D3 per capsule. It should be taken only as directed by a healthcare professional. Do not take this high-strength capsule daily unless specifically prescribed.',
       },
       {
         question: 'What is the best time of day for taking D3NOW?',

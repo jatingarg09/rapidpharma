@@ -49,24 +49,19 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
     this.selectedImageUrl = this.product.imageUrl;
     this.selectedImageAlt = this.product.imageAlt || this.product.name;
 
-    const sameCategory = products.filter(
-      (p) => p.category === this.product.category && p.slug !== slug,
+    const sameTherapeutic = products.filter(
+      (p) =>
+        p.slug !== slug && p.therapeuticClass === this.product.therapeuticClass,
     );
-    if (sameCategory.length >= 4) {
-      this.similarProducts = sameCategory.slice(0, 4);
-    } else {
-      const catSlug = this.getCategorySlug(this.product.category);
-      const thSlug = this.getTherapeuticSlug(this.product.therapeuticClass);
-      const additional = products.filter(
-        (p) =>
-          p.slug !== slug &&
-          !sameCategory.some((sc) => sc.slug === p.slug) &&
-          (this.getCategorySlug(p.category) === catSlug ||
-            this.getTherapeuticSlug(p.therapeuticClass) === thSlug),
-      );
-      this.similarProducts = [...sameCategory, ...additional].slice(0, 4);
-    }
 
+    const sameCategory = products.filter(
+      (p) =>
+        p.slug !== slug &&
+        p.category === this.product.category &&
+        !sameTherapeutic.some((item) => item.slug === p.slug),
+    );
+
+    this.similarProducts = [...sameTherapeutic, ...sameCategory].slice(0, 4);
     // 3) Always set meta tags (works server-side)
     this.setMetaTags();
 
@@ -226,9 +221,9 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
       url: 'https://www.rapidpharmaceuticals.in',
       logo: 'https://www.rapidpharmaceuticals.in/rapidlogo.jpeg',
       sameAs: [
-        'https://www.facebook.com/rapidpharmaceuticals',
-        'https://www.instagram.com/rapidpharmaceuticals',
-        'https://www.linkedin.com/company/rapidpharmaceuticals',
+        'https://www.linkedin.com/in/rapid-pharmaceuticals-0bbbb739b/',
+        'https://www.facebook.com/profile.php?id=61580937170931',
+        'https://www.instagram.com/rapidpharmaceuticals/',
       ],
       address: {
         '@type': 'PostalAddress',
@@ -354,7 +349,7 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
     });
     list.push({
       question: `Is ${this.product.name} manufactured under certified quality standards?`,
-      answer: `Yes, ${this.product.name} is sourced and manufactured exclusively under strict WHO-GMP and ISO certified manufacturing guidelines to guarantee clinical efficacy, safety, and highest pharmaceutical purity.`,
+      answer: `Yes, ${this.product.name} is sourced from WHO-GMP certified manufacturing partners and marketed by Rapid Pharmaceuticals, an ISO 9001:2015 certified pharmaceutical distribution company.`,
     });
     return list;
   }
@@ -381,9 +376,9 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
       this.product.metaDescription ||
       `${this.product.name} containing ${this.product.composition} — high-quality medicines by Rapid Pharmaceuticals, available for PCD franchise.`;
 
-    const imageUrl =
-      this.product.imageUrl ||
-      'https://www.rapidpharmaceuticals.in/assets/og-image.jpg';
+    const imageUrl = this.product.imageUrl
+      ? `https://www.rapidpharmaceuticals.in${this.product.imageUrl}`
+      : 'https://www.rapidpharmaceuticals.in/assets/og-image.jpg';
     const productUrl = `https://www.rapidpharmaceuticals.in/products/${this.product.slug}`;
 
     this.title.setTitle(pageTitle);
