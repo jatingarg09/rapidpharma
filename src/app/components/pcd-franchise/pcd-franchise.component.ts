@@ -452,7 +452,7 @@ export class PcdFranchiseComponent implements OnInit, OnDestroy {
       return topDistricts.map((d) => ({
         city: d,
         slug: this.getSlug(d),
-        desc: `A prime commercial and healthcare territory in ${this.selectedLocation?.name || 'the state'} offering exceptional market demand for quality medicines, low competition, and strong growth potential for monopoly franchise partners.`,
+        desc: `Explore pharmaceutical distribution and PCD franchise opportunities in ${d}, including product selection, promotional support, and territorial monopoly rights subject to availability.`,
       }));
     }
     return [];
