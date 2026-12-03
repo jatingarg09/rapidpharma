@@ -371,8 +371,8 @@
       <div class="stat-item">
         <mat-icon>location_on</mat-icon>
         <div class="stat-text">
-          <span class="stat-number">{{ districtList.length || 'All' }}</span>
-          <span class="stat-label">Districts Available</span>
+          <span class="stat-number">{{ districtList.length }}</span>
+          <span class="stat-label">Listed Territories</span>
         </div>
       </div>
       <div class="stat-item">
@@ -436,10 +436,12 @@
         </ol>
 
         <!-- District Hubs Breakdown -->
-        <h2 class="article-heading"><strong>Major Pharmaceutical Hubs in {{ selectedLocation.name }}</strong></h2>
+        <h2 class="article-heading"><strong>Pharmaceutical Franchise Opportunities in {{ selectedLocation.name
+            }}</strong></h2>
         <p class="article-paragraph">
-          We offer prime monopoly opportunities across all major commercial and healthcare centers in {{
-          selectedLocation.name }}. Click any city hub below to view franchise opportunities:
+          Explore pharmaceutical distribution opportunities across
+          {{ selectedLocation.name }}. Select a location below to learn
+          about PCD franchise opportunities and enquire about territory availability.
         </p>
 
         <div class="district-hubs-list" *ngIf="getDistrictHubs(selectedLocation.slug).length > 0">
@@ -457,8 +459,10 @@
         <div *ngIf="districtList.length > 0" class="district-pills-box shadow-card my-6">
           <h3 class="district-box-title text-navy font-bold mb-3">Opportunities in {{ selectedLocation.name }} Districts
           </h3>
-          <p class="text-navy">Select your district below to claim your exclusive monopoly rights.</p>
-
+          <p class="text-navy">
+            Select your preferred territory below to explore PCD Pharma
+            Franchise opportunities and enquire about monopoly rights availability.
+          </p>
           <div class="district-grid-modern">
             <a class="district-pill" *ngFor="let district of districtList"
               [routerLink]="['/pcd-pharma-franchise-in-' + getSlug(district)]"
@@ -624,16 +628,30 @@
             }}</strong></h2>
 
         <p class="article-paragraph">
-          The demand for quality branded pharmaceutical formulations across <strong>{{ selectedDistrict }}</strong> is
-          expanding rapidly. With the rise of private nursing homes, specialized polyclinics, and neighborhood retail
-          chemist counters throughout {{ selectedDistrict }}, local medical practitioners seek reliable access to
-          WHO-GMP certified, DCGI-approved formulations.
+          Rapid Pharmaceuticals offers <strong>PCD Pharma Franchise
+            opportunities in {{ selectedDistrict }}</strong>
+          {{ selectedLocation ? '(' + selectedLocation.name + ')' : '' }}
+          for pharmaceutical distributors, wholesalers, medical
+          representatives, and entrepreneurs. Our pharmaceutical
+          formulations are sourced from WHO-GMP certified manufacturing
+          partners and supported by competitive wholesale pricing
+          and promotional materials.
         </p>
 
         <p class="article-paragraph">
-          As our exclusive PCD Pharma Franchise partner for <strong>{{ selectedDistrict }}</strong>, you will have
-          exclusive commercial rights to market and supply Rapid Pharmaceuticals' product portfolio directly to doctors,
-          clinics, and chemists across the entire district with zero brand overlap or competition.
+          Franchise partners in {{ selectedDistrict }} can select
+          pharmaceutical products according to their local market
+          requirements, customer base, and investment capacity.
+          Explore our
+          <a [routerLink]="['/products']" class="text-link">
+            pharmaceutical product catalogue
+          </a>
+          or
+          <a [routerLink]="['/contact']" class="text-link">
+            contact Rapid Pharmaceuticals
+          </a>
+          to discuss pricing, product availability, and exclusive
+          territorial monopoly rights.
         </p>
 
         <!-- 4-Pillar District Blueprint -->
@@ -664,10 +682,12 @@
         </div>
 
         <!-- High-Demand Formulations in the District -->
-        <h2 class="article-heading"><strong>High-Demand Formulations for {{ selectedDistrict }} Market</strong></h2>
+        <h2 class="article-heading"><strong>Pharmaceutical Product Range for PCD Franchise in {{ selectedDistrict
+            }}</strong></h2>
         <p class="article-paragraph">
-          Gain immediate distribution rights to over 150+ DCGI-approved formulations tailored for daily prescription
-          flow in {{ selectedDistrict }}:
+          Explore our portfolio of 150+ pharmaceutical formulations
+          for distribution in {{ selectedDistrict }}, including
+          products across multiple therapeutic categories:
         </p>
 
         <div class="table-container shadow-card mb-6">
