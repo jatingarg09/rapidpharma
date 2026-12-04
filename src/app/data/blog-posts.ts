@@ -1540,7 +1540,7 @@ export const blogPosts: BlogPost[] = [
     <p>Every antibiotic formulation from Rapid Pharmaceuticals is manufactured in WHO-GMP certified facilities while following stringent quality control processes. Our commitment to quality, consistency, and regulatory compliance helps healthcare professionals and franchise partners deliver trusted pharmaceutical products with confidence.</p>
 
     <h2>Conclusion</h2>
-    <p>Responsible antibiotic distribution requires collaboration among pharmaceutical companies, healthcare professionals, distributors, and patients. Through its quality-driven antibiotic portfolio and commitment to ethical pharmaceutical practices, Rapid Pharmaceuticals continues to support India's healthcare ecosystem while providing providing
+    <p>Responsible antibiotic distribution requires collaboration among pharmaceutical companies, healthcare professionals, distributors, and patients. Through its quality-driven antibiotic portfolio and commitment to ethical pharmaceutical practices, Rapid Pharmaceuticals continues to support India's healthcare ecosystem while providing
       <a href="/pcd-pharma-franchise">PCD Pharma Franchise opportunities nationwide</a>.</p>
 
     <p><strong>Disclaimer:</strong> This article is intended for educational and informational purposes only. Antibiotics should always be prescribed and used under the supervision of a qualified healthcare professional. Product indications, dosage, and usage are subject to approved prescribing information and applicable regulatory guidelines.</p>

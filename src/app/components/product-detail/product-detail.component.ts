@@ -334,6 +334,19 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
     return '';
   }
 
+  trackWhatsAppClick(label: string): void {
+    if (
+      typeof window !== 'undefined' &&
+      typeof (window as any).gtag === 'function'
+    ) {
+      (window as any).gtag('event', 'whatsapp_click', {
+        event_category: 'engagement',
+        event_label: label,
+        product_name: this.product.name,
+      });
+    }
+  }
+
   getWhatsAppInquiryUrl(): string {
     if (!this.product) return '';
     const text = `Hello Rapid Pharmaceuticals, I am interested in PCD Pharma Franchise & wholesale supply for ${this.product.name} (${this.product.composition}). Please share brochure and price list.`;
