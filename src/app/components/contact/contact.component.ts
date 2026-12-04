@@ -68,6 +68,15 @@ export class ContactComponent implements OnInit {
     this.canonicalService.setCanonicalURL(url);
   }
 
+  trackPhoneClick(): void {
+    if (isPlatformBrowser(this.platformId) && typeof gtag === 'function') {
+      gtag('event', 'phone_click', {
+        event_category: 'engagement',
+        event_label: 'Contact Page',
+      });
+    }
+  }
+
   onSubmit() {
     this.submitted = true;
 
@@ -95,18 +104,17 @@ export class ContactComponent implements OnInit {
             }, 3000); // Hide popup after 3 seconds
             this.contactForm.reset();
             this.submitted = false;
+            if (typeof gtag === 'function') {
+              gtag('event', 'contact_form_submit', {
+                event_category: 'engagement',
+                event_label: 'Contact Page',
+              });
+            }
           },
           (error) => {
             console.log(error.text);
           },
         );
-
-      if (typeof gtag === 'function') {
-        gtag('event', 'contact_form_submit', {
-          event_category: 'engagement',
-          event_label: 'Contact Page',
-        });
-      }
     }
   }
 }

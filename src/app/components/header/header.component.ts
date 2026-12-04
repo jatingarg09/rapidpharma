@@ -21,10 +21,12 @@ export class HeaderComponent {
     this.menuOpen = !this.menuOpen;
   }
 
-  trackCall() {
-  gtag('event', 'phone_click', {
-    event_category: 'engagement',
-    event_label: 'Header Call'
-  });
-}
+  trackCall(): void {
+    if (typeof gtag === 'function') {
+      gtag('event', 'phone_click', {
+        event_category: 'engagement',
+        event_label: 'Header Call',
+      });
+    }
+  }
 }

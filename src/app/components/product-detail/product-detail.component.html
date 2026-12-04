@@ -133,8 +133,8 @@
         <a class="enquiry-btn primary-btn" routerLink="/contact">
           <mat-icon>mail</mat-icon> Inquire PCD Franchise
         </a>
-        <a class="whatsapp-btn" [href]="getWhatsAppInquiryUrl()" target="_blank" rel="noopener"
-          aria-label="Inquire via WhatsApp for wholesale price">
+        <a class="whatsapp-btn" [href]="getWhatsAppInquiryUrl()" (click)="trackWhatsAppClick('Instant WhatsApp Quote')"
+          target="_blank" rel="noopener" aria-label="Inquire via WhatsApp for wholesale price">
           <mat-icon>chat</mat-icon> Instant WhatsApp Quote
         </a>
       </div>
@@ -294,7 +294,8 @@
       <a class="franchise-cta-primary" routerLink="/contact">
         <mat-icon>send</mat-icon> Apply for District Monopoly
       </a>
-      <a class="franchise-cta-whatsapp" [href]="getWhatsAppInquiryUrl()" target="_blank" rel="noopener">
+      <a class="franchise-cta-whatsapp" [href]="getWhatsAppInquiryUrl()"
+        (click)="trackWhatsAppClick('WhatsApp Franchise Desk')" target="_blank" rel="noopener">
         <mat-icon>chat</mat-icon> WhatsApp Franchise Desk
       </a>
     </div>
