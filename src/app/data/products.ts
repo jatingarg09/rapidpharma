@@ -8549,9 +8549,10 @@ export const products: Product[] = [
     therapeuticClass: 'Probiotic & Gut Health Supplement',
     packaging: '10x10 Alu Alu',
     mrp: 2100,
-    imageUrl: '/upcoming.png',
+    imageUrl: '/productswebp/RAPIBIOTIC.webp',
     imageAlt: 'RAPIBIOTIC Multi-Strain Prebiotic and Probiotic Capsules',
-    visualAidUrl: '/upcoming.png',
+    visualAidUrl:
+      '/visualaidswebp/rapibiotic-multistrain-prebiotic-probiotic-capsules-visualaid.webp',
     visualAidAlt:
       'RAPIBIOTIC Multi-Strain Prebiotic and Probiotic Capsules Visual Aid',
     // SEO Optimization
@@ -8697,10 +8698,11 @@ export const products: Product[] = [
     therapeuticClass: 'Urology',
     packaging: '10x10 Blister',
     mrp: 1600,
-    imageUrl: '/upcoming.png',
+    imageUrl: '/productswebp/RAPISULAN-SR.webp',
     imageAlt:
       'RAPISULAN 0.4 SR Tamsulosin Hydrochloride 0.4mg Modified Release Capsules',
-    visualAidUrl: '/upcoming.png',
+    visualAidUrl:
+      '/visualaidswebp/rapisulan-0-4-sr-tamsulosin-modified-release-capsules-visualaid.webp',
     visualAidAlt:
       'RAPISULAN 0.4 SR Tamsulosin 0.4mg Modified Release Capsules Visual Aid',
 
