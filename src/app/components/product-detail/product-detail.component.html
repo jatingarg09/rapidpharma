@@ -66,8 +66,8 @@
           [title]="'Explore all ' + product.category">
           <mat-icon>category</mat-icon> {{ product.category }}
         </a>
-        <a *ngIf="getTherapeuticSlug(product.therapeuticClass)"
-          [routerLink]="['/type', getTherapeuticSlug(product.therapeuticClass)]" class="product-badge therapeutic-badge"
+        <a *ngIf="getTherapeuticSlug(product.medicalCategory)"
+          [routerLink]="['/type', getTherapeuticSlug(product.medicalCategory)]" class="product-badge therapeutic-badge"
           [title]="'Explore ' + product.therapeuticClass">
           <mat-icon>healing</mat-icon> {{ product.therapeuticClass }}
         </a>
@@ -169,11 +169,11 @@
             <tr>
               <th scope="row">Therapeutic Classification</th>
               <td>
-                <a *ngIf="getTherapeuticSlug(product.therapeuticClass)"
-                  [routerLink]="['/type', getTherapeuticSlug(product.therapeuticClass)]" class="specs-link">
+                <a *ngIf="getTherapeuticSlug(product.medicalCategory)"
+                  [routerLink]="['/type', getTherapeuticSlug(product.medicalCategory)]" class="specs-link">
                   {{ product.therapeuticClass }}
                 </a>
-                <span *ngIf="!getTherapeuticSlug(product.therapeuticClass)">{{ product.therapeuticClass }}</span>
+                <span *ngIf="!getTherapeuticSlug(product.medicalCategory)">{{ product.therapeuticClass }}</span>
               </td>
             </tr>
             <tr *ngIf="product.strength">

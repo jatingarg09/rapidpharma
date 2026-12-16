@@ -43,14 +43,8 @@ const THERAPEUTIC_DESC_MAP: { [key: string]: string } = {
   'Cough & Cold':
     'Discover our range of pharmaceutical cough and cold formulations, including syrups, suspensions and tablets for respiratory healthcare. Rapid Pharmaceuticals offers these products for pharmaceutical distributors, wholesalers and PCD Pharma Franchise partners across India.',
 
-  Vitamins:
-    'Explore our range of vitamins, multivitamins and nutritional supplements, including Vitamin D3, mineral supplements and combination formulations. Rapid Pharmaceuticals offers nutritional products for pharmaceutical wholesale distribution and PCD Pharma Franchise opportunities across India.',
-
   Gastrointestinal:
     'Discover our gastrointestinal pharmaceutical range, including proton pump inhibitors, digestive formulations and medicines used in gastrointestinal care. Rapid Pharmaceuticals supplies gastrointestinal products for pharmaceutical distributors, wholesalers and PCD Pharma Franchise partners.',
-
-  'Pain & NSAIDs':
-    'Explore our range of analgesics, NSAIDs and other pain management formulations. Rapid Pharmaceuticals offers pharmaceutical products for pain and inflammation management, available for wholesale distribution and PCD Pharma Franchise partnerships across India.',
 
   Antacids:
     'Discover our pharmaceutical antacid range, including formulations used in the management of acidity and heartburn. Rapid Pharmaceuticals offers antacid products for pharmaceutical wholesale distribution and PCD Pharma Franchise opportunities.',
@@ -78,6 +72,45 @@ const THERAPEUTIC_DESC_MAP: { [key: string]: string } = {
 
   Urology:
     'Discover our urological pharmaceutical range, including formulations used in urinary tract and other urological conditions. Rapid Pharmaceuticals offers urology products for pharmaceutical wholesale distribution and PCD Pharma Franchise opportunities across India.',
+
+  'Vitamin Supplements':
+    'Explore our range of vitamin supplements, including Vitamin D3 and calcium combination formulations. Rapid Pharmaceuticals offers these products for PCD Pharma Franchise and wholesale distribution across India.',
+
+  NSAIDs:
+    'Explore our range of non-steroidal anti-inflammatory drugs (NSAIDs) for pain and inflammation management. Rapid Pharmaceuticals offers these formulations for PCD Pharma Franchise and wholesale distribution across India.',
+
+  'Antiallergic & Respiratory':
+    'Explore antiallergic and respiratory formulations for allergy management and respiratory healthcare, available for PCD Pharma Franchise and wholesale distribution.',
+
+  Steroids:
+    'Discover our range of steroid formulations for prescribed therapeutic applications, available for licensed pharmaceutical distributors and PCD Pharma Franchise partners.',
+
+  Nutraceuticals:
+    'Explore nutraceutical formulations supporting nutritional requirements and general wellness, available for PCD Pharma Franchise and wholesale distribution across India.',
+
+  'Liver Tonics':
+    'Discover our range of liver support formulations for pharmaceutical wholesale distribution and PCD Pharma Franchise opportunities across India.',
+
+  'Iron Supplements':
+    'Explore iron supplementation formulations for nutritional healthcare, available for PCD Pharma Franchise and wholesale distribution.',
+
+  Antihypertensive:
+    'Explore antihypertensive formulations for prescribed blood pressure management, available for pharmaceutical wholesale distribution and PCD Pharma Franchise partnerships.',
+
+  'Digestive Enzymes':
+    'Discover digestive enzyme formulations supporting digestive healthcare, available for pharmaceutical wholesale distribution and PCD Pharma Franchise opportunities.',
+
+  Analgesics:
+    'Explore analgesic formulations for pain management, available for pharmaceutical distributors, wholesalers and PCD Pharma Franchise partners.',
+
+  'Nutritional Supplements':
+    'Explore nutritional supplements supporting dietary requirements and nutritional healthcare, available for PCD Pharma Franchise and wholesale distribution.',
+
+  'Neuropathic Pain':
+    'Discover pharmaceutical formulations for prescribed neuropathic pain management, available for licensed distributors and PCD Pharma Franchise partners.',
+
+  'Gout Management':
+    'Explore pharmaceutical formulations for prescribed gout and uric acid management, available for wholesale distribution and PCD Pharma Franchise opportunities.',
 };
 
 const CATEGORY_META_DESC_MAP: Record<string, string> = {
@@ -113,14 +146,8 @@ const THERAPEUTIC_META_DESC_MAP: Record<string, string> = {
   'Cough & Cold':
     'Explore cough and cold pharmaceutical formulations from Rapid Pharmaceuticals for PCD Pharma Franchise and wholesale distribution across India.',
 
-  Vitamins:
-    'Explore vitamins, multivitamins and nutritional supplements from Rapid Pharmaceuticals for PCD Pharma Franchise and wholesale distribution in India.',
-
   Gastrointestinal:
     'Explore gastrointestinal medicines from Rapid Pharmaceuticals for pharmaceutical wholesale distribution and PCD Pharma Franchise opportunities in India.',
-
-  'Pain & NSAIDs':
-    'Explore analgesics, NSAIDs and pain management formulations from Rapid Pharmaceuticals for PCD Pharma Franchise and wholesale distribution in India.',
 
   Antacids:
     'Explore pharmaceutical antacid formulations from Rapid Pharmaceuticals for wholesale distribution and PCD Pharma Franchise opportunities in India.',
@@ -148,6 +175,45 @@ const THERAPEUTIC_META_DESC_MAP: Record<string, string> = {
 
   Urology:
     'Explore urology pharmaceutical formulations from Rapid Pharmaceuticals for wholesale distribution and PCD Pharma Franchise opportunities in India.',
+
+  'Vitamin Supplements':
+    'Explore Vitamin D3 and vitamin supplement formulations from Rapid Pharmaceuticals for PCD Pharma Franchise and wholesale distribution in India.',
+
+  NSAIDs:
+    'Explore NSAID formulations for pain and inflammation management from Rapid Pharmaceuticals for PCD Pharma Franchise and wholesale distribution.',
+
+  'Antiallergic & Respiratory':
+    'Explore antiallergic and respiratory formulations from Rapid Pharmaceuticals for PCD Pharma Franchise and wholesale distribution in India.',
+
+  Steroids:
+    'Explore steroid pharmaceutical formulations from Rapid Pharmaceuticals for licensed distributors and PCD Pharma Franchise partners in India.',
+
+  Nutraceuticals:
+    'Explore nutraceutical products from Rapid Pharmaceuticals for PCD Pharma Franchise and wholesale distribution across India.',
+
+  'Liver Tonics':
+    'Explore liver support formulations from Rapid Pharmaceuticals for pharmaceutical wholesale distribution and PCD Pharma Franchise in India.',
+
+  'Iron Supplements':
+    'Explore iron supplements from Rapid Pharmaceuticals for PCD Pharma Franchise and pharmaceutical wholesale distribution in India.',
+
+  Antihypertensive:
+    'Explore antihypertensive formulations from Rapid Pharmaceuticals for PCD Pharma Franchise and wholesale distribution in India.',
+
+  'Digestive Enzymes':
+    'Explore digestive enzyme formulations from Rapid Pharmaceuticals for PCD Pharma Franchise and wholesale distribution in India.',
+
+  Analgesics:
+    'Explore analgesic and pain management formulations from Rapid Pharmaceuticals for PCD Pharma Franchise and wholesale distribution.',
+
+  'Nutritional Supplements':
+    'Explore nutritional supplements from Rapid Pharmaceuticals for PCD Pharma Franchise and wholesale distribution across India.',
+
+  'Neuropathic Pain':
+    'Explore neuropathic pain formulations from Rapid Pharmaceuticals for licensed pharmaceutical distributors and PCD Pharma Franchise partners.',
+
+  'Gout Management':
+    'Explore gout management formulations from Rapid Pharmaceuticals for pharmaceutical wholesale distribution and PCD Pharma Franchise in India.',
 };
 
 @Component({

@@ -5,6 +5,7 @@ import { Product, products } from '../../data/products';
 import { CanonicalService } from '../../services/canonicalService';
 import { LdJsonService } from '../../services/ld-json.service';
 import { Subscription } from 'rxjs';
+import { THERAPEUTIC_SLUG_MAP } from '../../data/product-category.config';
 
 @Component({
   selector: 'app-product-detail',
@@ -289,49 +290,12 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
     return 'tablets';
   }
 
-  getTherapeuticSlug(therapeuticClass: string): string {
-    const norm = (therapeuticClass || '').toLowerCase().trim();
-    if (norm.includes('antibiotic')) return 'antibiotics';
-    if (
-      norm.includes('cough') ||
-      norm.includes('cold') ||
-      norm.includes('allerg') ||
-      norm.includes('respiratory')
-    )
-      return 'cough-cold';
-    if (
-      norm.includes('vitamin') ||
-      norm.includes('nutra') ||
-      norm.includes('nutrit') ||
-      norm.includes('iron') ||
-      norm.includes('calcium')
-    )
-      return 'vitamin-supplements';
-    if (norm.includes('antacid')) return 'antacids';
-    if (
-      norm.includes('gastro') ||
-      norm.includes('enzyme') ||
-      norm.includes('liver')
-    )
-      return 'gastrointestinal';
-    if (
-      norm.includes('nsaid') ||
-      norm.includes('pain') ||
-      norm.includes('analgesic') ||
-      norm.includes('steroid')
-    )
-      return 'nsaid';
-    if (norm.includes('diabet')) return 'antidiabetic';
-    if (norm.includes('cardio') || norm.includes('hypertens'))
-      return 'cardiovascular';
-    if (norm.includes('urol') || norm.includes('gout')) return 'urology';
-    if (norm.includes('vertigo')) return 'vertigo';
-    if (norm.includes('ophthalmic') || norm.includes('eye'))
-      return 'ophthalmic';
-    if (norm.includes('probiotic')) return 'probiotics';
-    if (norm.includes('gynae')) return 'gynaecological';
-    if (norm.includes('psychiat')) return 'psychiatric';
-    return '';
+  getTherapeuticSlug(medicalCategory?: string): string {
+    return (
+      Object.keys(THERAPEUTIC_SLUG_MAP).find(
+        (slug) => THERAPEUTIC_SLUG_MAP[slug] === medicalCategory,
+      ) || ''
+    );
   }
 
   trackWhatsAppClick(label: string): void {

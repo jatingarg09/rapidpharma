@@ -579,7 +579,7 @@ export const products: Product[] = [
 
     avgRating: 4.7,
     reviewCount: 215,
-    medicalCategory: 'Cough & Cold',
+    medicalCategory: 'Antiallergic & Respiratory',
     authorName: 'Dr. Mahesh Gupta, Pulmonologist',
     publicationDate: '2024-05-10',
     updatedDate: '2025-04-15',
@@ -997,7 +997,7 @@ export const products: Product[] = [
 
     avgRating: 4.8,
     reviewCount: 312,
-    medicalCategory: 'Vitamins',
+    medicalCategory: 'Vitamin Supplements',
     authorName: 'Dr. Neha Gupta, Nutritionist',
     publicationDate: '2024-05-12',
     updatedDate: '2025-04-15',
@@ -1097,7 +1097,7 @@ export const products: Product[] = [
 
     avgRating: 4.7,
     reviewCount: 276,
-    medicalCategory: 'Vitamins',
+    medicalCategory: 'Vitamin Supplements',
     authorName: 'Dr. Arun Desai, Metabolic Specialist',
     publicationDate: '2024-06-18',
     updatedDate: '2025-04-15',
@@ -1204,7 +1204,7 @@ export const products: Product[] = [
 
     avgRating: 4.5,
     reviewCount: 189,
-    medicalCategory: 'Pain & NSAIDs',
+    medicalCategory: 'Steroids',
     authorName: 'Dr. Sanjay Joshi, Sports Medicine Specialist',
     publicationDate: '2024-02-28',
     updatedDate: '2025-04-15',
@@ -1315,7 +1315,7 @@ export const products: Product[] = [
 
     avgRating: 4.6,
     reviewCount: 145,
-    medicalCategory: 'Pain & NSAIDs',
+    medicalCategory: 'Steroids',
     authorName: 'Dr. Meera Kapoor, Rheumatologist',
     publicationDate: '2024-03-14',
     updatedDate: '2025-04-15',
@@ -1852,7 +1852,7 @@ export const products: Product[] = [
 
     avgRating: 4.5,
     reviewCount: 172,
-    medicalCategory: 'Pain & NSAIDs',
+    medicalCategory: 'NSAIDs',
     authorName: 'Dr. Mahesh Gupta, Orthopedic Surgeon',
     publicationDate: '2024-06-01',
     updatedDate: '2025-04-15',
@@ -2065,7 +2065,7 @@ export const products: Product[] = [
 
     avgRating: 4.6,
     reviewCount: 214,
-    medicalCategory: 'Vitamins',
+    medicalCategory: 'Nutraceuticals',
     authorName: 'Dr. Suresh Nair, Ayurvedic Practitioner',
     publicationDate: '2024-04-10',
     updatedDate: '2025-04-15',
@@ -2169,7 +2169,7 @@ export const products: Product[] = [
 
     avgRating: 4.7,
     reviewCount: 198,
-    medicalCategory: 'Vitamins',
+    medicalCategory: 'Nutraceuticals',
     authorName: 'Dr. Lalita Sharma, Nutritional Biochemist',
     publicationDate: '2024-05-20',
     updatedDate: '2025-04-15',
@@ -2484,7 +2484,7 @@ export const products: Product[] = [
 
     avgRating: 4.8,
     reviewCount: 312,
-    medicalCategory: 'Gastrointestinal',
+    medicalCategory: 'Liver Tonics',
     authorName: 'Dr. Anil Gupta, Hepatologist',
     publicationDate: '2024-06-05',
     updatedDate: '2025-04-15',
@@ -2687,7 +2687,7 @@ export const products: Product[] = [
 
     avgRating: 4.4,
     reviewCount: 156,
-    medicalCategory: 'Pain & NSAIDs',
+    medicalCategory: 'NSAIDs',
     authorName: 'Dr. Ramesh Patel, Pediatrician',
     publicationDate: '2024-02-08',
     updatedDate: '2025-04-15',
@@ -2785,7 +2785,7 @@ export const products: Product[] = [
 
     avgRating: 4.5,
     reviewCount: 213,
-    medicalCategory: 'Pain & NSAIDs',
+    medicalCategory: 'NSAIDs',
     authorName: 'Dr. Anita Verma, Orthopedic Surgeon',
     publicationDate: '2024-04-12',
     updatedDate: '2025-04-15',
@@ -2996,7 +2996,7 @@ export const products: Product[] = [
 
     avgRating: 4.7,
     reviewCount: 198,
-    medicalCategory: 'Vitamins',
+    medicalCategory: 'Iron Supplements',
     authorName: 'Dr. Pooja Rao, Nutritionist',
     publicationDate: '2024-03-20',
     updatedDate: '2025-04-15',
@@ -3204,7 +3204,7 @@ export const products: Product[] = [
 
     avgRating: 4.7,
     reviewCount: 211,
-    medicalCategory: 'Pain & NSAIDs',
+    medicalCategory: 'NSAIDs',
     authorName: 'Dr. Neera Singh, Rheumatology Specialist',
     publicationDate: '2024-04-08',
     updatedDate: '2025-04-15',
@@ -3308,7 +3308,7 @@ export const products: Product[] = [
 
     avgRating: 4.6,
     reviewCount: 176,
-    medicalCategory: 'Pain & NSAIDs',
+    medicalCategory: 'NSAIDs',
     authorName: 'Dr. Harsh Patel, Pain Management Specialist',
     publicationDate: '2024-03-14',
     updatedDate: '2025-04-15',
@@ -3526,7 +3526,7 @@ export const products: Product[] = [
 
     avgRating: 4.6,
     reviewCount: 202,
-    medicalCategory: 'Pain & NSAIDs',
+    medicalCategory: 'NSAIDs',
     authorName: 'Dr. Amar Kumar, Orthopedist',
     publicationDate: '2024-02-20',
     updatedDate: '2025-04-15',
@@ -3622,7 +3622,7 @@ export const products: Product[] = [
 
     avgRating: 4.7,
     reviewCount: 218,
-    medicalCategory: 'Pain & NSAIDs',
+    medicalCategory: 'NSAIDs',
     authorName: 'Dr. Sonia Verma, Pain Clinic Manager',
     publicationDate: '2024-03-25',
     updatedDate: '2025-04-15',
@@ -3733,7 +3733,7 @@ export const products: Product[] = [
 
     avgRating: 4.5,
     reviewCount: 175,
-    medicalCategory: 'Pain & NSAIDs',
+    medicalCategory: 'NSAIDs',
     authorName: 'Dr. Rajesh Singh, Sports Medicine',
     publicationDate: '2024-04-15',
     updatedDate: '2025-04-15',
@@ -3839,7 +3839,7 @@ export const products: Product[] = [
 
     avgRating: 4.8,
     reviewCount: 267,
-    medicalCategory: 'Pain & NSAIDs',
+    medicalCategory: 'NSAIDs',
     authorName: 'Dr. Merita Gupta, Rheumatology',
     publicationDate: '2024-01-30',
     updatedDate: '2025-04-15',
@@ -3944,7 +3944,7 @@ export const products: Product[] = [
 
     avgRating: 4.4,
     reviewCount: 145,
-    medicalCategory: 'Vitamins',
+    medicalCategory: 'Nutraceuticals',
     authorName: 'Dr. Vikram Chopra, Cardiologist',
     publicationDate: '2024-02-10',
     updatedDate: '2025-04-15',
@@ -5109,7 +5109,7 @@ export const products: Product[] = [
 
     avgRating: 4.8,
     reviewCount: 289,
-    medicalCategory: 'Vitamins',
+    medicalCategory: 'Nutraceuticals',
     authorName: 'Dr. Neeta Agarwal, Nutritionist',
     publicationDate: '2024-05-22',
     updatedDate: '2025-04-15',
@@ -5216,7 +5216,7 @@ export const products: Product[] = [
 
     avgRating: 4.7,
     reviewCount: 256,
-    medicalCategory: 'Vitamins',
+    medicalCategory: 'Nutraceuticals',
     authorName: 'Dr. Rakesh Nair, Orthopedic Nutritionist',
     publicationDate: '2024-06-10',
     updatedDate: '2025-04-15',
@@ -5319,7 +5319,7 @@ export const products: Product[] = [
 
     avgRating: 4.5,
     reviewCount: 168,
-    medicalCategory: 'Gastrointestinal',
+    medicalCategory: 'Digestive Enzymes',
     authorName: 'Dr. Vikram Verma, Gastroenterologist',
     publicationDate: '2024-03-05',
     updatedDate: '2025-04-15',
@@ -5428,7 +5428,7 @@ export const products: Product[] = [
 
     avgRating: 4.6,
     reviewCount: 184,
-    medicalCategory: 'Gastrointestinal',
+    medicalCategory: 'Liver Tonics',
     authorName: 'Dr. Swati Mehta, Hepatologist',
     publicationDate: '2024-04-02',
     updatedDate: '2025-04-15',
@@ -6105,7 +6105,7 @@ export const products: Product[] = [
 
     avgRating: 4.6,
     reviewCount: 185,
-    medicalCategory: 'Pain & NSAIDs',
+    medicalCategory: 'Analgesics',
     authorName: 'Dr. Mira Patel, Sports Medicine',
     publicationDate: '2024-03-22',
     updatedDate: '2025-04-15',
@@ -6218,7 +6218,7 @@ export const products: Product[] = [
 
     avgRating: 4.7,
     reviewCount: 219,
-    medicalCategory: 'Pain & NSAIDs',
+    medicalCategory: 'Analgesics',
     authorName: 'Dr. Sunita Verma, Pain Specialist',
     publicationDate: '2024-04-10',
     updatedDate: '2025-04-15',
@@ -6561,7 +6561,7 @@ export const products: Product[] = [
 
     avgRating: 4.6,
     reviewCount: 134,
-    medicalCategory: 'Vitamins',
+    medicalCategory: 'Nutritional Supplements',
     authorName: 'Dr. Pooja Rao, Nutritionist',
     publicationDate: '2024-03-24',
     updatedDate: '2025-04-15',
@@ -6788,7 +6788,7 @@ export const products: Product[] = [
 
     avgRating: 4.7,
     reviewCount: 203,
-    medicalCategory: 'Vitamins',
+    medicalCategory: 'Nutritional Supplements',
     authorName: 'Dr. Suresh Patel, Neurologist',
     publicationDate: '2024-04-03',
     updatedDate: '2025-04-15',
@@ -6897,7 +6897,7 @@ export const products: Product[] = [
 
     avgRating: 4.8,
     reviewCount: 231,
-    medicalCategory: 'Vitamins',
+    medicalCategory: 'Neuropathic Pain',
     authorName: 'Dr. Vikram Thakur, Neuropathy Specialist',
     publicationDate: '2024-05-20',
     updatedDate: '2025-04-15',
@@ -7124,7 +7124,7 @@ export const products: Product[] = [
 
     avgRating: 4.5,
     reviewCount: 158,
-    medicalCategory: 'Antacids',
+    medicalCategory: 'Gastrointestinal',
     authorName: 'Dr. Neeta Deshmukh, Nutritionist',
     publicationDate: '2024-03-08',
     updatedDate: '2025-04-15',
@@ -7679,7 +7679,7 @@ export const products: Product[] = [
 
     avgRating: 4.4,
     reviewCount: 172,
-    medicalCategory: 'Pain & NSAIDs',
+    medicalCategory: 'Steroids',
     authorName: 'Dr. Rajesh Dixit, Rheumatologist',
     publicationDate: '2024-02-14',
     updatedDate: '2025-04-15',
@@ -7791,7 +7791,7 @@ export const products: Product[] = [
 
     avgRating: 4.7,
     reviewCount: 213,
-    medicalCategory: 'Urology',
+    medicalCategory: 'Gout Management',
     authorName: 'Dr. Vikram Nair, Rheumatologist',
     publicationDate: '2024-03-25',
     updatedDate: '2025-04-15',
@@ -8010,7 +8010,7 @@ export const products: Product[] = [
 
     avgRating: 4.6,
     reviewCount: 191,
-    medicalCategory: 'Antacids',
+    medicalCategory: 'Gastrointestinal',
     authorName: 'Dr. Harish Kumar, GI Surgeon',
     publicationDate: '2024-05-12',
     updatedDate: '2025-04-15',
@@ -8123,7 +8123,7 @@ export const products: Product[] = [
 
     avgRating: 4.5,
     reviewCount: 168,
-    medicalCategory: 'Pain & NSAIDs',
+    medicalCategory: 'Analgesics',
     authorName: 'Dr. Swati Rao, Pain Management',
     publicationDate: '2024-03-30',
     updatedDate: '2025-04-15',
@@ -8228,7 +8228,7 @@ export const products: Product[] = [
 
     avgRating: 4.8,
     reviewCount: 142,
-    medicalCategory: 'Vitamins',
+    medicalCategory: 'Nutritional Supplements',
     authorName: 'Dr. Sandeep Nandi, Neurologist',
     publicationDate: '2024-06-10',
     updatedDate: '2025-04-15',
@@ -8347,7 +8347,7 @@ export const products: Product[] = [
 
     avgRating: 4.7,
     reviewCount: 128,
-    medicalCategory: 'Vitamins',
+    medicalCategory: 'Vitamin Supplements',
     authorName: 'Dr. Pooja Rao, Nutritionist',
     publicationDate: '2024-06-15',
     updatedDate: '2025-04-15',
@@ -8486,7 +8486,7 @@ export const products: Product[] = [
     shelfLife: '18 months',
     avgRating: 4.8,
     reviewCount: 98,
-    medicalCategory: 'Vitamins',
+    medicalCategory: 'Nutritional Supplements',
     authorName: 'Dr. Vikram Chopra, Pediatric Health Specialist',
     publicationDate: '2026-03-15',
     updatedDate: '2026-10-10',
@@ -8640,7 +8640,7 @@ export const products: Product[] = [
     shelfLife: '24 Months',
     avgRating: 4.8,
     reviewCount: 112,
-    medicalCategory: 'Probiotic',
+    medicalCategory: 'Probiotics',
     authorName: 'Dr. Pooja Rao, Clinical Nutritionist',
     publicationDate: '2024-06-15',
     updatedDate: '2025-04-15',
