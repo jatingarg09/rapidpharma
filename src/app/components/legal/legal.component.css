@@ -1,0 +1,128 @@
+.legal-page {
+  --navy: var(--rp-navy, #03045e);
+  --cyan: var(--rp-blue-primary, #0077b6);
+  --text-dark: var(--rp-slate-900, #0f172a);
+  --text-muted: var(--rp-slate-700, #334155);
+  --bg-light: var(--rp-slate-50, #f8fafc);
+
+  font-family: 'Inter', 'Roboto', sans-serif;
+  color: var(--text-dark);
+  background-color: var(--bg-light);
+}
+
+.legal-header {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  background: linear-gradient(
+    135deg,
+    var(--rp-navy-dark, #02033b),
+    var(--navy),
+    var(--cyan)
+  );
+  color: #ffffff;
+}
+
+.legal-header h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin: 0 0 0.75rem;
+  color: #ffffff;
+}
+
+.legal-header p {
+  font-size: 1.1rem;
+  color: #e0f2fe;
+  margin: 0;
+}
+
+.legal-content {
+  box-sizing: border-box;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+  overflow-wrap: anywhere;
+}
+
+.legal-content .updated-date {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 1.75rem;
+}
+
+.legal-content h2 {
+  color: var(--navy);
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 2rem 0 1rem;
+}
+
+.legal-content p,
+.legal-content li,
+.legal-content address {
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.legal-content p {
+  margin: 0 0 1rem;
+}
+
+.legal-content ul {
+  padding-left: 1.5rem;
+  margin: 0 0 1.25rem;
+}
+
+.legal-content li {
+  margin-bottom: 0.5rem;
+}
+
+.legal-content a {
+  color: var(--cyan);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.legal-contact {
+  margin-top: 2.5rem;
+  padding: 1.5rem;
+  background-color: #ffffff;
+  border: 1px solid var(--rp-slate-200, #e2e8f0);
+  border-left: 4px solid var(--cyan);
+  border-radius: 10px;
+}
+
+.legal-contact h2 {
+  margin-top: 0;
+}
+
+.legal-contact address {
+  font-style: normal;
+  margin-bottom: 1rem;
+}
+
+.legal-contact p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .legal-header {
+    padding: 2rem 1rem;
+  }
+
+  .legal-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .legal-content {
+    padding: 2rem 1rem;
+  }
+
+  .legal-content h2 {
+    font-size: 1.2rem;
+  }
+
+  .legal-contact {
+    padding: 1rem;
+  }
+}

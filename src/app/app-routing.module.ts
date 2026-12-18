@@ -22,6 +22,7 @@ import {
   THERAPEUTIC_SLUG_MAP,
 } from './data/product-category.config';
 import { blogPosts } from './data/blog-posts';
+import { LegalComponent } from './components/legal/legal.component';
 
 export function pcdFranchiseMatcher(url: UrlSegment[]): UrlMatchResult | null {
   const prefix = 'pcd-pharma-franchise-in-';
@@ -144,6 +145,18 @@ const routes: Routes = [
     path: 'contact',
     component: ContactComponent,
     title: 'Contact Rapid Pharmaceuticals',
+  },
+  {
+    path: 'privacy-policy',
+    component: LegalComponent,
+    title: 'Privacy Policy | Rapid Pharmaceuticals',
+    data: { page: 'privacy' },
+  },
+  {
+    path: 'terms-and-conditions',
+    component: LegalComponent,
+    title: 'Terms & Conditions | Rapid Pharmaceuticals',
+    data: { page: 'terms' },
   },
   { matcher: productMatcher, component: ProductDetailComponent },
   {
