@@ -20,6 +20,7 @@ import { PcdFranchiseComponent } from './components/pcd-franchise/pcd-franchise.
 import { BlogListComponent } from './components/blog-list/blog-list.component';
 import { BlogDetailComponent } from './components/blog-detail/blog-detail.component';
 import { NotFoundComponent } from './components/not-found/not-found.component';
+import { LegalComponent } from './components/legal/legal.component';
 
 @NgModule({
   declarations: [
@@ -35,7 +36,8 @@ import { NotFoundComponent } from './components/not-found/not-found.component';
     PcdFranchiseComponent,
     BlogListComponent,
     BlogDetailComponent,
-    NotFoundComponent
+    NotFoundComponent,
+    LegalComponent
   ],
   imports: [
     BrowserModule,

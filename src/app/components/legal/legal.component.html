@@ -1,0 +1,463 @@
+<div class="legal-page">
+
+    <header class="legal-header">
+        <h1>{{ isPrivacyPolicy ? 'Privacy Policy' : 'Terms & Conditions' }}</h1>
+        <p>Rapid Pharmaceuticals</p>
+    </header>
+
+    <div class="legal-content">
+
+        <!-- Privacy Policy -->
+        <ng-container *ngIf="isPrivacyPolicy; else termsContent">
+
+            <p class="updated-date">
+                Last updated: 18 December 2026
+            </p>
+
+            <p>
+                Rapid Pharmaceuticals respects your privacy and is committed
+                to handling personal information responsibly. This Privacy
+                Policy explains how we collect, use, disclose and protect
+                information when you visit our website or communicate with us.
+            </p>
+
+            <h2>1. Scope of This Policy</h2>
+
+            <p>
+                This policy applies to information collected through
+                www.rapidpharmaceuticals.in, including business enquiries,
+                contact forms, pharmaceutical distribution enquiries,
+                PCD Pharma Franchise enquiries and related communications.
+            </p>
+
+            <h2>2. Information We Collect</h2>
+
+            <p>
+                Depending on how you interact with us, we may collect:
+            </p>
+
+            <ul>
+                <li>Name and business or organisation name.</li>
+                <li>Email address and telephone number.</li>
+                <li>Business location and preferred franchise territory.</li>
+                <li>Product requirements and enquiry details.</li>
+                <li>Information voluntarily provided during communications.</li>
+                <li>
+                    Technical information such as browser type, device information,
+                    IP address and website interaction data.
+                </li>
+            </ul>
+
+            <p>
+                Our website is intended for pharmaceutical business and general
+                informational purposes. Please do not submit confidential
+                patient records, prescriptions or unnecessary sensitive
+                medical information through our enquiry forms.
+            </p>
+
+            <h2>3. How We Use Your Information</h2>
+
+            <p>We may use collected information to:</p>
+
+            <ul>
+                <li>Respond to product and business enquiries.</li>
+                <li>Provide product catalogues and relevant quotations.</li>
+                <li>Evaluate pharmaceutical distribution opportunities.</li>
+                <li>Process PCD Pharma Franchise enquiries.</li>
+                <li>Communicate regarding business requirements.</li>
+                <li>Improve website functionality and user experience.</li>
+                <li>Maintain business records and comply with applicable laws.</li>
+            </ul>
+
+            <p>
+                Where consent is required by applicable law, we will seek
+                such consent before processing personal information for
+                the relevant purpose.
+            </p>
+
+            <h2>4. Cookies and Website Analytics</h2>
+
+            <p>
+                Our website uses Google Analytics to understand website
+                traffic, visitor interactions and overall website performance.
+                Google Analytics may use cookies or similar technologies
+                to collect technical and usage information.
+            </p>
+
+            <p>
+                You may manage cookies through your browser settings.
+                Restricting cookies may affect certain website features.
+            </p>
+
+            <p>
+                For information about Google's data handling practices,
+                please refer to the
+                <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
+                    Google Privacy Policy
+                </a>.
+            </p>
+
+            <h2>5. Third-Party Services</h2>
+
+            <p>
+                We use third-party technology services to support website
+                hosting, analytics, enquiry processing and communications.
+                These may include:
+            </p>
+
+            <ul>
+                <li>Google Analytics for website usage analysis.</li>
+                <li>EmailJS for contact form communications.</li>
+                <li>Vercel for website hosting and delivery.</li>
+                <li>WhatsApp for customer and business communications.</li>
+            </ul>
+
+            <p>
+                These services may process information in accordance with
+                their respective privacy policies and applicable contractual
+                arrangements. Some service providers may process information
+                outside India, subject to applicable legal requirements.
+            </p>
+
+            <h2>6. Information Sharing and Disclosure</h2>
+
+            <p>
+                Personal information may be shared with authorised personnel,
+                relevant service providers and business partners where necessary
+                to respond to enquiries, fulfil legitimate business requirements
+                or comply with legal obligations.
+            </p>
+
+            <p>
+                Information may also be disclosed where required by applicable
+                law, regulatory authorities or lawful government requests.
+            </p>
+
+            <h2>7. Data Retention</h2>
+
+            <p>
+                We retain personal information for as long as reasonably
+                necessary to fulfil the purposes for which it was collected,
+                maintain relevant business records, resolve disputes and
+                comply with applicable legal and regulatory obligations.
+            </p>
+
+            <h2>8. Data Security</h2>
+
+            <p>
+                We aim to protect personal information through reasonable
+                administrative and technical safeguards. However, no method
+                of electronic transmission or storage can guarantee
+                absolute security.
+            </p>
+
+            <h2>9. Your Privacy Rights</h2>
+
+            <p>
+                Subject to applicable law, you may request access to information
+                about your personal data, correction or updating of inaccurate
+                information, erasure of personal data, withdrawal of consent
+                and resolution of privacy-related grievances.
+            </p>
+
+            <p>
+                You may also request that we discontinue promotional
+                communications. Requests can be submitted using the contact
+                details provided below.
+            </p>
+
+            <h2>10. Children's Privacy</h2>
+
+            <p>
+                Our website is primarily intended for adults, healthcare
+                professionals and pharmaceutical business representatives.
+                It is not directed towards children, and we do not intend
+                to knowingly collect personal information from children.
+            </p>
+
+            <h2>11. External Website Links</h2>
+
+            <p>
+                Our website may contain links to external websites and
+                communication platforms. Their privacy practices are
+                governed by their respective policies. We are not responsible
+                for the privacy practices of independently operated websites.
+            </p>
+
+            <h2>12. Changes to This Privacy Policy</h2>
+
+            <p>
+                We may update this Privacy Policy to reflect changes in
+                our business practices, website functionality or applicable
+                legal requirements. The revised policy will be published
+                on this page with an updated revision date.
+            </p>
+
+            <h2>13. Privacy Enquiries and Grievances</h2>
+
+            <p>
+                For privacy-related questions, requests or grievances,
+                please contact Rapid Pharmaceuticals using the details below.
+            </p>
+
+            <p>
+                Please also review our
+                <a routerLink="/terms-and-conditions">
+                    Terms &amp; Conditions
+                </a>.
+            </p>
+
+        </ng-container>
+
+        <!-- Terms & Conditions -->
+        <ng-template #termsContent>
+
+            <p class="updated-date">
+                Last updated: 18 December 2026
+            </p>
+
+            <p>
+                These Terms and Conditions govern the use of
+                www.rapidpharmaceuticals.in, operated by Rapid Pharmaceuticals,
+                a pharmaceutical distribution and PCD Pharma Franchise
+                company based in Dhuri, Punjab, India.
+            </p>
+
+            <p>
+                By accessing and using this website, you agree to these
+                terms to the extent permitted by applicable law.
+            </p>
+
+            <h2>1. Purpose of the Website</h2>
+
+            <p>
+                This website provides information about Rapid Pharmaceuticals,
+                its pharmaceutical product portfolio, distribution services
+                and PCD Pharma Franchise opportunities across India.
+            </p>
+
+            <p>
+                The website serves as an informational and business enquiry
+                platform. It does not provide direct online medicine purchasing,
+                prescription dispensing or online payment facilities.
+            </p>
+
+            <h2>2. Pharmaceutical Product Information</h2>
+
+            <p>
+                Product names, compositions, strengths, packaging details,
+                images, indications and other information are provided
+                for general informational and professional reference purposes.
+            </p>
+
+            <p>
+                Product information may change due to manufacturing,
+                packaging or regulatory updates. Users should refer to
+                the actual product label, approved prescribing information
+                and relevant professional guidance before use.
+            </p>
+
+            <h2>3. Medical Disclaimer</h2>
+
+            <p>
+                Information published on this website is not intended
+                to replace professional medical advice, diagnosis or treatment.
+            </p>
+
+            <p>
+                Always consult a registered medical practitioner before
+                starting, changing or discontinuing any medication.
+                Rapid Pharmaceuticals does not promote self-medication
+                or the inappropriate use of prescription medicines.
+            </p>
+
+            <h2>4. Prescription Medicines and Regulatory Compliance</h2>
+
+            <p>
+                Pharmaceutical products are subject to applicable Indian
+                drug laws, licensing requirements and regulatory restrictions.
+            </p>
+
+            <p>
+                Prescription medicines must be prescribed, supplied and
+                dispensed in accordance with applicable laws. Pharmaceutical
+                distribution and wholesale transactions are subject to
+                verification of relevant licenses and eligibility requirements.
+            </p>
+
+            <h2>5. Product Pricing and Availability</h2>
+
+            <p>
+                Product prices, maximum retail prices, packaging configurations
+                and availability displayed on this website are subject to
+                applicable regulatory requirements and product updates.
+            </p>
+
+            <p>
+                Business quotations, applicable taxes, delivery charges
+                and commercial terms will be communicated separately
+                before confirmation of an order.
+            </p>
+
+            <h2>6. PCD Pharma Franchise and Distribution</h2>
+
+            <p>
+                PCD Pharma Franchise opportunities, distribution arrangements
+                and territorial monopoly rights are subject to eligibility,
+                territory availability, applicable licenses and mutually
+                agreed commercial terms.
+            </p>
+
+            <p>
+                Submission of a franchise enquiry does not automatically
+                establish a franchise agreement, grant monopoly rights
+                or guarantee business approval.
+            </p>
+
+            <p>
+                Business performance depends on various factors, including
+                market conditions, investment, territory potential and
+                individual business activities. No specific sales, income
+                or profitability is guaranteed.
+            </p>
+
+            <h2>7. Business Enquiries and Orders</h2>
+
+            <p>
+                Enquiries submitted through the website, telephone,
+                email or WhatsApp do not by themselves constitute
+                confirmed orders or binding commercial agreements.
+            </p>
+
+            <p>
+                Payment terms, delivery arrangements, returns, replacements
+                and cancellations are governed by the applicable law and
+                commercial terms agreed for the relevant transaction.
+            </p>
+
+            <h2>8. Intellectual Property Rights</h2>
+
+            <p>
+                Website content, brand names, logos, product artwork,
+                photographs, promotional materials and design elements
+                are owned by Rapid Pharmaceuticals or their respective
+                rights holders.
+            </p>
+
+            <p>
+                Unauthorised reproduction, modification, commercial
+                distribution or misuse of such materials is prohibited,
+                except where permitted by law or authorised in writing.
+            </p>
+
+            <h2>9. Acceptable Website Use</h2>
+
+            <p>Users must not:</p>
+
+            <ul>
+                <li>Use the website for unlawful or fraudulent activities.</li>
+                <li>Submit false or misleading business information.</li>
+                <li>Misrepresent an association with Rapid Pharmaceuticals.</li>
+                <li>Interfere with website security or normal operation.</li>
+                <li>Misuse product information or promotional materials.</li>
+            </ul>
+
+            <h2>10. Third-Party Links and Services</h2>
+
+            <p>
+                The website may contain links to third-party websites,
+                social media platforms and communication services.
+                Rapid Pharmaceuticals does not control independently
+                operated websites or their respective terms and policies.
+            </p>
+
+            <h2>11. Limitation of Liability</h2>
+
+            <p>
+                While we endeavour to maintain accurate and updated
+                information, website content is provided for general
+                informational purposes without a guarantee of completeness
+                or uninterrupted availability.
+            </p>
+
+            <p>
+                To the extent permitted by applicable law, Rapid Pharmaceuticals
+                shall not be liable for losses resulting from unauthorised
+                website use or inappropriate reliance on general website
+                information.
+            </p>
+
+            <p>
+                Nothing in these terms excludes or restricts liability
+                or statutory rights that cannot lawfully be excluded
+                or restricted.
+            </p>
+
+            <h2>12. Privacy and Personal Information</h2>
+
+            <p>
+                Information collected through this website is handled
+                as described in our
+                <a routerLink="/privacy-policy">Privacy Policy</a>.
+            </p>
+
+            <h2>13. Governing Law and Jurisdiction</h2>
+
+            <p>
+                These Terms and Conditions are governed by the applicable
+                laws of India. Disputes shall be subject to the jurisdiction
+                of competent courts in accordance with applicable law.
+            </p>
+
+            <h2>14. Changes to These Terms</h2>
+
+            <p>
+                Rapid Pharmaceuticals may update these Terms and Conditions
+                to reflect changes in business operations, website functionality
+                or applicable legal requirements. Updated terms will be
+                published on this page.
+            </p>
+
+            <h2>15. Contact Information</h2>
+
+            <p>
+                For questions regarding these Terms and Conditions,
+                pharmaceutical distribution or franchise enquiries,
+                please contact us using the details below.
+            </p>
+
+        </ng-template>
+
+        <!-- Common Contact Section -->
+        <div class="legal-contact">
+
+            <h2>Rapid Pharmaceuticals</h2>
+
+            <address>
+                #143, Street No.1, Ward No.1, Village Road,<br />
+                Dhuri, Punjab 148024, India.
+            </address>
+
+            <p>
+                <strong>Email:</strong>
+                <a href="mailto:contactrapidpharma@gmail.com">
+                    contactrapidpharma&#64;gmail.com
+                </a>
+            </p>
+
+            <p>
+                <strong>Phone:</strong>
+                <a href="tel:+919530931538">+91 9530931538</a>
+                /
+                <a href="tel:+919530931539">+91 9530931539</a>
+            </p>
+
+            <p>
+                <a routerLink="/contact">Contact Us</a>
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
