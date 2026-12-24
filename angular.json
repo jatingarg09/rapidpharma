@@ -31,7 +31,8 @@
             "assets": [
               {
                 "glob": "**/*",
-                "input": "public"
+                "input": "public",
+                "ignore": ["index.html", "index.original.html", "main-*.js", "polyfills-*.js", "chunk-*.js", "styles-*.css"]
               }
             ],
             "styles": [
@@ -68,6 +69,18 @@
               ],
               "outputHashing": "all"
             },
+            "dev-ssr": {
+              "server": "src/main.server.ts",
+              "ssr": true
+            },
+            "prerender": {
+              "outputPath": "dist/prerender",
+              "server": "src/main.server.ts",
+              "prerender": {
+                "discoverRoutes": false,
+                "routesFile": "prerender-routes.txt"
+              }
+            },
             "development": {
               "optimization": false,
               "extractLicenses": false,
@@ -81,6 +94,9 @@
           "configurations": {
             "production": {
               "buildTarget": "rapid-pharmaceuticals:build:production"
+            },
+            "dev-ssr": {
+              "buildTarget": "rapid-pharmaceuticals:build:development,dev-ssr"
             },
             "development": {
               "buildTarget": "rapid-pharmaceuticals:build:development"
@@ -100,27 +116,6 @@
             "production": {}
           },
           "defaultConfiguration": "production"
-        },
-        "serve-ssr": {
-          "builder": "@angular/ssr-dev-server",
-          "options": {
-            "browserTarget": "rapid-pharmaceuticals:build:production",
-            "serverTarget": "rapid-pharmaceuticals:server:production"
-          }
-        },
-        "prerender": {
-          "builder": "@angular/ssr-prerender",
-          "options": {
-            "browserTarget": "rapid-pharmaceuticals:build:production",
-            "serverTarget": "rapid-pharmaceuticals:server:production",
-            "routes": [
-              "/",
-              "/about",
-              "/products",
-              "/contact",
-              "/pcd-pharma-franchise"
-            ]
-          }
         },
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n"
