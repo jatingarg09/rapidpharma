@@ -6,7 +6,7 @@ import {
   PLATFORM_ID,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { blogPosts, BlogPost } from '../../data/blog-posts';
+import { blogSummaries, BlogSummary } from '../../data/blog-summaries';
 import { Meta } from '@angular/platform-browser';
 import { CanonicalService } from '../../services/canonicalService';
 
@@ -16,7 +16,7 @@ import { CanonicalService } from '../../services/canonicalService';
   styleUrls: ['./home.component.css'],
 })
 export class HomeComponent implements OnInit, OnDestroy {
-  latestBlogs: BlogPost[] = blogPosts.slice(-3);
+  latestBlogs: BlogSummary[] = blogSummaries.slice(-3);
 
   sampleProducts = [
     {

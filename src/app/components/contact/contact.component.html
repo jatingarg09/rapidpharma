@@ -18,7 +18,7 @@
           <div class="form-fields">
             <div class="form-row">
               <label for="name">Full Name</label>
-              <input id="name" type="text" formControlName="name" placeholder="John Doe" />
+              <input [readOnly]="sending" id="name" type="text" formControlName="name" placeholder="John Doe" />
               <div *ngIf="submitted && contactForm.controls['name'].invalid" class="error">
                 Name is required
               </div>
@@ -26,7 +26,7 @@
 
             <div class="form-row">
               <label for="email">Email Address</label>
-              <input id="email" type="email" formControlName="email" placeholder="john@example.com" />
+              <input [readOnly]="sending" id="email" type="email" formControlName="email" placeholder="john@example.com" />
               <div *ngIf="submitted && contactForm.controls['email'].invalid" class="error">
                 Valid email is required
               </div>
@@ -34,7 +34,7 @@
 
             <div class="form-row">
               <label for="phone">Phone Number</label>
-              <input id="phone" type="text" formControlName="phone" placeholder="+91 XXXXX XXXXX" />
+              <input [readOnly]="sending" id="phone" type="text" formControlName="phone" placeholder="+91 XXXXX XXXXX" />
               <div *ngIf="submitted && contactForm.controls['phone'].invalid" class="error">
                 Valid phone number is required
               </div>
@@ -42,14 +42,19 @@
 
             <div class="form-row">
               <label for="message">Your Message</label>
-              <textarea id="message" rows="5" formControlName="message" placeholder="How can we help you?"></textarea>
+              <textarea [readOnly]="sending" id="message" rows="5" formControlName="message" placeholder="How can we help you?"></textarea>
               <div *ngIf="submitted && contactForm.controls['message'].invalid" class="error">
                 Message is required
               </div>
             </div>
           </div>
 
-          <button type="submit" class="btn-primary submit-btn">Submit Request</button>
+          <p *ngIf="sendFailed" role="alert" class="error">
+            We couldn't send your request. Your details are still here. Please try again.
+          </p>
+          <button type="submit" class="btn-primary submit-btn" [disabled]="sending">
+            {{ sending ? 'Sending…' : sendFailed ? 'Retry' : 'Submit Request' }}
+          </button>
         </form>
 
         <!-- Success Popup -->

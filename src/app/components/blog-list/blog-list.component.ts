@@ -1,16 +1,21 @@
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
+import { MatIconModule } from '@angular/material/icon';
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Title, Meta } from '@angular/platform-browser';
-import { blogPosts, BlogPost } from '../../data/blog-posts';
+import { blogSummaries, BlogSummary } from '../../data/blog-summaries';
 import { LdJsonService } from '../../services/ld-json.service';
 import { CanonicalService } from '../../services/canonicalService';
 
 @Component({
+  standalone: true,
+  imports: [CommonModule, RouterModule, MatIconModule],
   selector: 'app-blog-list',
   templateUrl: './blog-list.component.html',
   styleUrls: ['./blog-list.component.css'],
 })
 export class BlogListComponent implements OnInit, OnDestroy {
-  posts: BlogPost[] = blogPosts;
+  posts: BlogSummary[] = blogSummaries;
 
   constructor(
     private title: Title,

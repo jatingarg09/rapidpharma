@@ -1,7 +1,7 @@
 import { isPlatformBrowser } from '@angular/common';
 import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import emailjs, { EmailJSResponseStatus } from 'emailjs-com';
+import emailjs from 'emailjs-com';
 import { Meta } from '@angular/platform-browser';
 import { CanonicalService } from '../../services/canonicalService';
 
@@ -15,6 +15,8 @@ declare let gtag: Function;
 export class ContactComponent implements OnInit {
   contactForm: FormGroup;
   submitted = false;
+  sending = false;
+  sendFailed = false;
   showPopup = false; // Add popup flag
 
   constructor(
@@ -77,44 +79,37 @@ export class ContactComponent implements OnInit {
     }
   }
 
-  onSubmit() {
+  async onSubmit() {
+    if (this.sending || !isPlatformBrowser(this.platformId)) return;
     this.submitted = true;
+    if (this.contactForm.invalid) return;
 
-    if (this.contactForm.invalid) {
+    this.sending = true;
+    this.sendFailed = false;
+    this.showPopup = false;
+    try {
+      await emailjs.send(
+        'service_btcpt2j',
+        'template_ofwcgmv',
+        { ...this.contactForm.value, time: new Date().toLocaleString() },
+        'fu9yESWivu9LZ56rt',
+      );
+    } catch {
+      this.sendFailed = true;
       return;
+    } finally {
+      this.sending = false;
     }
 
-    this.contactForm.patchValue({
-      time: new Date().toLocaleString(),
-    });
-    if (isPlatformBrowser(this.platformId)) {
-      emailjs
-        .send(
-          'service_btcpt2j',
-          'template_ofwcgmv',
-          this.contactForm.value,
-          'fu9yESWivu9LZ56rt',
-        )
-        .then(
-          (result: EmailJSResponseStatus) => {
-            console.log(result.text);
-            this.showPopup = true;
-            setTimeout(() => {
-              this.showPopup = false;
-            }, 3000); // Hide popup after 3 seconds
-            this.contactForm.reset();
-            this.submitted = false;
-            if (typeof gtag === 'function') {
-              gtag('event', 'contact_form_submit', {
-                event_category: 'engagement',
-                event_label: 'Contact Page',
-              });
-            }
-          },
-          (error) => {
-            console.log(error.text);
-          },
-        );
+    this.contactForm.reset();
+    this.submitted = false;
+    this.showPopup = true;
+    setTimeout(() => this.showPopup = false, 3000);
+    if (typeof gtag === 'function') {
+      gtag('event', 'contact_form_submit', {
+        event_category: 'engagement',
+        event_label: 'Contact Page',
+      });
     }
   }
 }

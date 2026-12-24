@@ -888,8 +888,27 @@ export function getLocationSlug(value: string): string {
     : '';
 }
 
-export const validLocationSlugs = new Set<string>([
-  ...Object.keys(stateDistricts),
+// Preserve the destination of each legacy URL, formerly the first state matched.
+export const legacyDistrictStates = new Map([
+  ['aurangabad', 'bihar'],
+  ['balrampur', 'chhattisgarh'],
+  ['bilaspur', 'chhattisgarh'],
+  ['hamirpur', 'himachal-pradesh'],
+  ['pratapgarh', 'rajasthan'],
+]);
 
-  ...Object.values(stateDistricts).flat().map(getLocationSlug),
+export function districtSlug(name: string, state: string): string {
+  const slug = getLocationSlug(name);
+  return legacyDistrictStates.has(slug) ? `${slug}-${state}` : slug;
+}
+
+export const districtsBySlug = new Map(
+  Object.entries(stateDistricts).flatMap(([stateKey, districts]) =>
+    districts.map(name => [districtSlug(name, stateKey), { stateKey, name }] as const),
+  ),
+);
+
+export const validLocationSlugs = new Set([
+  ...Object.keys(stateDistricts),
+  ...districtsBySlug.keys(),
 ]);

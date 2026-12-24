@@ -1,3 +1,6 @@
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
+import { MatIconModule } from '@angular/material/icon';
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
@@ -8,6 +11,8 @@ import { Subscription } from 'rxjs';
 import { THERAPEUTIC_SLUG_MAP } from '../../data/product-category.config';
 
 @Component({
+  standalone: true,
+  imports: [CommonModule, RouterModule, MatIconModule],
   selector: 'app-product-detail',
   templateUrl: './product-detail.component.html',
   styleUrls: ['./product-detail.component.css'],

@@ -1,3 +1,10 @@
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
+import { MatIconModule } from '@angular/material/icon';
+import { FormsModule } from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Product, products } from '../../data/products';
 import { trigger, style, transition, animate } from '@angular/animations';
@@ -217,6 +224,8 @@ const THERAPEUTIC_META_DESC_MAP: Record<string, string> = {
 };
 
 @Component({
+  standalone: true,
+  imports: [CommonModule, RouterModule, MatIconModule, FormsModule, MatFormFieldModule, MatInputModule, MatSelectModule],
   selector: 'app-products',
   templateUrl: './products.component.html',
   styleUrls: ['./products.component.css'],

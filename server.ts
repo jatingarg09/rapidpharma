@@ -4,6 +4,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CommonEngine } from '@angular/ssr';
 import { APP_BASE_HREF } from '@angular/common';
+import { legacyDistrictStates } from './src/app/data/state-districts';
 import bootstrap from './src/main.server';
 import { existsSync, readFileSync } from 'node:fs';
 
@@ -24,7 +25,17 @@ const template = readFileSync(join(distFolder, indexHtml), 'utf-8');
 server.get('/franchise', (req, res) => {
   res.redirect(301, '/pcd-pharma-franchise');
 });
-// 1️⃣ Serve static files FIRST
+for (const [district, state] of legacyDistrictStates) {
+  const path = '/pcd-pharma-franchise-in-' + district;
+  server.get(path, (req, res) => {
+    const query = req.originalUrl.slice(req.path.length);
+    res.redirect(301, path + '-' + state + query);
+  });
+}
+
+server.get(['/sitemap.xml', '/sitemaps/*.xml'], express.static(distFolder, {
+  maxAge: '1h',
+}));
 
 server.get(
   '*.*',
