@@ -47,7 +47,9 @@ export class BlogDetailComponent implements OnInit, OnDestroy {
         });
 
         // Standard SEO
-        this.title.setTitle(`${this.post.title} | Rapid Pharmaceuticals Blog`);
+        this.title.setTitle(
+          this.post.seoTitle ?? `${this.post.title} | Rapid Pharmaceuticals Blog`,
+        );
         this.meta.updateTag({
           name: 'description',
           content: this.post.seoDescription,

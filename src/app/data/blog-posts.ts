@@ -8,6 +8,7 @@ export interface BlogPost {
   author: string;
   imageUrl: string;
   excerpt: string;
+  seoTitle?: string;
   seoDescription: string;
   content: string;
   faqs?: { question: string; answer: string }[];
