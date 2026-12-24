@@ -440,6 +440,7 @@ export class PcdFranchiseComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.meta.removeTag("name='keywords'");
     this.ldJsonService.removeSchema();
   }
 

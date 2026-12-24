@@ -132,6 +132,7 @@ export class LegalComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.routeSubscription?.unsubscribe();
+    this.metaService.removeTag("name='keywords'");
     this.ldJsonService.removeSchema();
   }
 }

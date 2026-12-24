@@ -133,6 +133,9 @@ const CATEGORY_META_DESC_MAP: Record<string, string> = {
   Capsules:
     'Explore pharmaceutical capsules and nutritional formulations from Rapid Pharmaceuticals for PCD Pharma Franchise and wholesale distribution in India.',
 
+  Drops:
+    'Browse oral drops from Rapid Pharmaceuticals. Check ingredients, pack sizes and MRP, and enquire about wholesale supply or a PCD pharma franchise.',
+
   'Eye Drops':
     'Explore ophthalmic eye drops from Rapid Pharmaceuticals for pharmaceutical wholesale distribution and PCD Pharma Franchise opportunities in India.',
 
@@ -325,7 +328,7 @@ export class ProductsComponent implements OnInit, OnDestroy {
               `Explore our high-quality range of ${matchedCategoryName.toLowerCase()} pharmaceutical formulations.`;
 
             // Set SEO
-            const seoTitle = `${matchedCategoryName} Manufacturers & PCD Franchise | Rapid Pharmaceuticals`;
+            const seoTitle = `${matchedCategoryName} for PCD Franchise | Rapid Pharmaceuticals`;
             const seoDesc =
               CATEGORY_META_DESC_MAP[matchedCategoryName] || this.pageSubtitle;
             this.titleService.setTitle(seoTitle);
@@ -377,7 +380,7 @@ export class ProductsComponent implements OnInit, OnDestroy {
               `High-quality ${displayType.toLowerCase()} formulations by WHO-GMP certified manufacturers. Sourced from trusted partners for PCD Pharma franchise and wholesale distribution.`;
 
             // Set SEO
-            const seoTitle = `${displayType} Manufacturers & PCD Franchise | Rapid Pharmaceuticals`;
+            const seoTitle = `${displayType} for PCD Franchise | Rapid Pharmaceuticals`;
             const seoDesc =
               THERAPEUTIC_META_DESC_MAP[matchedTypeName] || this.pageSubtitle;
             this.titleService.setTitle(seoTitle);
@@ -623,6 +626,7 @@ export class ProductsComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.metaService.removeTag("name='keywords'");
     this.ldJsonService.removeSchema();
   }
 
