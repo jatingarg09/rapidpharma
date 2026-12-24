@@ -1,5 +1,5 @@
 import { isPlatformBrowser } from '@angular/common';
-import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
+import { Component, ElementRef, Inject, OnInit, PLATFORM_ID, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import emailjs from 'emailjs-com';
 import { Meta } from '@angular/platform-browser';
@@ -11,9 +11,23 @@ declare let gtag: Function;
   selector: 'appcontact',
   templateUrl: './contact.component.html',
   styleUrls: ['./contact.component.css'],
+  styles: [`
+    .error-banner {
+      background: #fff1f2;
+      border: 1px solid #be123c;
+      border-radius: 8px;
+      color: #881337;
+      padding: 12px;
+      margin-top: 16px;
+      line-height: 1.5;
+    }
+    .form-row [aria-invalid="true"] { border-color: #be123c; }
+    .submit-btn:disabled { opacity: .7; cursor: wait; }
+  `],
 })
 export class ContactComponent implements OnInit {
   contactForm: FormGroup;
+  @ViewChild('errorBanner') errorBanner?: ElementRef<HTMLElement>;
   submitted = false;
   sending = false;
   sendError = '';
@@ -29,7 +43,7 @@ export class ContactComponent implements OnInit {
     this.contactForm = this.fb.group({
       name: ['', [Validators.required, Validators.pattern(/\S/)]],
       email: ['', [Validators.required, Validators.email]],
-      phone: ['', [Validators.pattern(/^[6-9]\d{9}$/)]],
+      phone: ['', [Validators.required, Validators.pattern(/^[6-9]\d{9}$/)]],
       message: ['', [Validators.required, Validators.pattern(/\S/)]],
       time: [''],
     });
@@ -80,6 +94,16 @@ export class ContactComponent implements OnInit {
     }
   }
 
+  private revealError(): void {
+    // Wait for the form and its validation messages to finish layout.
+    requestAnimationFrame(() => {
+      const banner = this.errorBanner?.nativeElement;
+      if (!banner || banner.hidden) return;
+      banner.focus({ preventScroll: true });
+      banner.scrollIntoView({ block: 'center' });
+    });
+  }
+
   async onSubmit() {
     if (this.sending || !isPlatformBrowser(this.platformId)) return;
     this.submitted = true;
@@ -87,6 +111,7 @@ export class ContactComponent implements OnInit {
     this.showPopup = false;
     if (this.contactForm.invalid) {
       this.contactForm.markAllAsTouched();
+      this.revealError();
       return;
     }
 
@@ -116,6 +141,7 @@ export class ContactComponent implements OnInit {
       } else {
         this.sendError = 'We could not send your request. Your details are saved on this page. Please retry or contact us by phone.';
       }
+      this.revealError();
       return;
     } finally {
       window.clearTimeout(timer);

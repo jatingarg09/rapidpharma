@@ -35,11 +35,13 @@
             </div>
 
             <div class="form-row">
-              <label for="phone">Phone Number (optional)</label>
-              <input [readOnly]="sending" id="phone" aria-describedby="phone-error"
+              <label for="phone">Phone Number</label>
+              <input [readOnly]="sending" id="phone" required aria-describedby="phone-error"
                 [attr.aria-invalid]="submitted && contactForm.controls['phone'].invalid" type="tel" inputmode="numeric" autocomplete="tel-national" formControlName="phone" placeholder="9876543210" />
               <div id="phone-error" *ngIf="submitted && contactForm.controls['phone'].invalid" class="error">
-                Enter 10 digits starting with 6–9, without +91 or spaces.
+                {{ contactForm.controls['phone'].hasError('required')
+                  ? 'Phone number is required.'
+                  : 'Enter 10 digits starting with 6–9, without +91 or spaces.' }}
               </div>
             </div>
 
@@ -53,10 +55,14 @@
             </div>
           </div>
 
-          <p *ngIf="submitted && contactForm.invalid" role="alert" class="error">
-            Please correct the highlighted fields above before sending.
-          </p>
-          <p *ngIf="sendError" role="alert" class="error">{{ sendError }}</p>
+          <div #errorBanner role="alert" class="error error-banner" tabindex="-1"
+            [hidden]="!sendError && !(submitted && contactForm.invalid)">
+            <ng-container *ngIf="submitted && contactForm.invalid; else deliveryError">
+              <strong>Please correct the fields marked in red.</strong>
+              <div *ngIf="contactForm.controls['phone'].invalid">A valid 10-digit mobile number is required.</div>
+            </ng-container>
+            <ng-template #deliveryError>{{ sendError }}</ng-template>
+          </div>
           <button type="submit" class="btn-primary submit-btn" [disabled]="sending">
             {{ sending ? 'Sending…' : sendError ? 'Retry' : 'Submit Request' }}
           </button>
