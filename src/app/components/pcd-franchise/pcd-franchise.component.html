@@ -465,7 +465,7 @@
           </p>
           <div class="district-grid-modern">
             <a class="district-pill" *ngFor="let district of districtList"
-              [routerLink]="['/pcd-pharma-franchise-in-' + getSlug(district)]"
+              [routerLink]="['/pcd-pharma-franchise-in-' + districtLink(district)]"
               [title]="'PCD Pharma Franchise in ' + district">
               <mat-icon aria-hidden="true">location_on</mat-icon>
               <span>{{ district }}</span>
@@ -730,7 +730,7 @@
           <h3 class="district-box-title text-navy font-bold mb-3">{{ selectedLocation?.name || 'Districts' }}</h3>
           <div class="district-grid-modern">
             <a class="district-pill" *ngFor="let d of districtList"
-              [routerLink]="['/pcd-pharma-franchise-in-' + getSlug(d)]" [class.active-pill]="d === selectedDistrict"
+              [routerLink]="['/pcd-pharma-franchise-in-' + districtLink(d)]" [class.active-pill]="d === selectedDistrict"
               [title]="'PCD Pharma Franchise in ' + d">
               <mat-icon aria-hidden="true">location_on</mat-icon>
               <span>{{ d }}</span>

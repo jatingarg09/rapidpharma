@@ -1,3 +1,6 @@
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
+import { MatIconModule } from '@angular/material/icon';
 import { Component, OnInit, OnDestroy, ViewEncapsulation } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs';
@@ -7,6 +10,8 @@ import { blogPosts, BlogPost } from '../../data/blog-posts';
 import { LdJsonService } from '../../services/ld-json.service';
 
 @Component({
+  standalone: true,
+  imports: [CommonModule, RouterModule, MatIconModule],
   selector: 'app-blog-detail',
   templateUrl: './blog-detail.component.html',
   styleUrls: ['./blog-detail.component.css'],

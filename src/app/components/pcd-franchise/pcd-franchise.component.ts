@@ -1,3 +1,6 @@
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
+import { MatIconModule } from '@angular/material/icon';
 import {
   Component,
   OnInit,
@@ -8,7 +11,7 @@ import {
 import { ActivatedRoute, Router } from '@angular/router';
 import { Title, Meta } from '@angular/platform-browser';
 import { isPlatformBrowser } from '@angular/common';
-import { stateDistricts, getLocationSlug } from '../../data/state-districts';
+import { districtSlug, districtsBySlug, stateDistricts, getLocationSlug } from '../../data/state-districts';
 import { CanonicalService } from '../../services/canonicalService';
 import { LdJsonService } from '../../services/ld-json.service';
 
@@ -32,6 +35,8 @@ export interface ProductDosageCategory {
 }
 
 @Component({
+  standalone: true,
+  imports: [CommonModule, RouterModule, MatIconModule],
   selector: 'app-pcd-franchise',
   templateUrl: './pcd-franchise.component.html',
   styleUrls: ['./pcd-franchise.component.css'],
@@ -360,6 +365,10 @@ export class PcdFranchiseComponent implements OnInit, OnDestroy {
     private ldJsonService: LdJsonService,
   ) {}
 
+  districtLink(name: string): string {
+    return districtSlug(name, this.selectedLocation?.slug ?? '');
+  }
+
   getSlug(value: string): string {
     return getLocationSlug(value);
   }
@@ -397,17 +406,7 @@ export class PcdFranchiseComponent implements OnInit, OnDestroy {
       }
 
       // 2️⃣ Match District
-      const allDistricts = Object.entries(stateDistricts).flatMap(
-        ([stateKey, districts]) =>
-          districts.map((d) => ({
-            stateKey,
-            name: d,
-            slug: this.getSlug(d),
-          })),
-      );
-
-      // Check current state first if user was already browsing a specific state
-      const matchedDistrict = allDistricts.find((d) => d.slug === cleanSlug);
+      const matchedDistrict = districtsBySlug.get(cleanSlug);
 
       if (matchedDistrict) {
         this.selectedDistrict = matchedDistrict.name;
@@ -451,7 +450,7 @@ export class PcdFranchiseComponent implements OnInit, OnDestroy {
       const topDistricts = this.districtList.slice(0, 8);
       return topDistricts.map((d) => ({
         city: d,
-        slug: this.getSlug(d),
+        slug: this.districtLink(d),
         desc: `Explore pharmaceutical distribution and PCD franchise opportunities in ${d}, including product selection, promotional support, and territorial monopoly rights subject to availability.`,
       }));
     }
@@ -589,10 +588,12 @@ export class PcdFranchiseComponent implements OnInit, OnDestroy {
     let regionName = 'India';
 
     if (district) {
-      title = `PCD Pharma Franchise in ${district} | Monopoly Rights | Rapid Pharmaceuticals`;
-      description = `Start PCD Pharma Franchise in ${district} with Rapid Pharmaceuticals. High-quality WHO-GMP certified medicines, monopoly rights, and full promotional support included.`;
-      url = `https://www.rapidpharmaceuticals.in/pcd-pharma-franchise-in-${this.getSlug(district)}`;
-      regionName = district;
+      const label = location && this.districtLink(district) !== this.getSlug(district)
+        ? `${district}, ${location.name}` : district;
+      title = `PCD Pharma Franchise in ${label} | Monopoly Rights | Rapid Pharmaceuticals`;
+      description = `Start PCD Pharma Franchise in ${label} with Rapid Pharmaceuticals. High-quality WHO-GMP certified medicines, monopoly rights, and full promotional support included.`;
+      url = `https://www.rapidpharmaceuticals.in/pcd-pharma-franchise-in-${this.districtLink(district)}`;
+      regionName = label;
     } else if (location) {
       title = `PCD Pharma Franchise in ${location.name} | Monopoly Rights | Rapid Pharmaceuticals`;
       description = `Expand your business with Rapid Pharmaceuticals' PCD Pharma Franchise in ${location.name}. High-quality medicines, monopoly rights, and full promotional support included.`;
@@ -613,7 +614,7 @@ export class PcdFranchiseComponent implements OnInit, OnDestroy {
     this.meta.updateTag({ property: 'og:title', content: title });
     this.meta.updateTag({ property: 'og:description', content: description });
     this.meta.updateTag({ property: 'og:url', content: url });
-    this.meta.updateTag({ property: 'og:type', content: 'article' });
+    this.meta.updateTag({ property: 'og:type', content: 'website' });
     this.meta.updateTag({
       property: 'og:image',
       content: 'https://www.rapidpharmaceuticals.in/pcd1.webp',
@@ -625,6 +626,10 @@ export class PcdFranchiseComponent implements OnInit, OnDestroy {
     this.meta.updateTag({ name: 'twitter:title', content: title });
     this.meta.updateTag({ name: 'twitter:description', content: description });
 
+    this.meta.updateTag({
+      name: 'twitter:image',
+      content: 'https://www.rapidpharmaceuticals.in/pcd1.webp',
+    });
     this.canonicalService.setCanonicalURL(url);
 
     const faqs = district
@@ -684,26 +689,6 @@ export class PcdFranchiseComponent implements OnInit, OnDestroy {
                   ]
                 : []),
             ],
-          },
-        },
-        {
-          '@type': 'Article',
-          '@id': `${url}#article`,
-          headline: title,
-          description: description,
-          publisher: {
-            '@type': 'Organization',
-            name: 'Rapid Pharmaceuticals',
-            logo: {
-              '@type': 'ImageObject',
-              url: 'https://www.rapidpharmaceuticals.in/rapidlogo.jpeg',
-            },
-          },
-          mainEntityOfPage: url,
-          image: 'https://www.rapidpharmaceuticals.in/pcd1.webp',
-          author: {
-            '@type': 'Organization',
-            name: 'Rapid Pharmaceuticals',
           },
         },
         {

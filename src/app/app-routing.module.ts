@@ -3,25 +3,20 @@ import {
   ExtraOptions,
   RouterModule,
   Routes,
+  Route,
   UrlMatchResult,
   UrlSegment,
 } from '@angular/router';
 import { HomeComponent } from './components/home/home.component';
 import { AboutComponent } from './components/about/about.component';
-import { ProductsComponent } from './components/products/products.component';
 import { ContactComponent } from './components/contact/contact.component';
-import { ProductDetailComponent } from './components/product-detail/product-detail.component';
-import { PcdFranchiseComponent } from './components/pcd-franchise/pcd-franchise.component';
-import { BlogListComponent } from './components/blog-list/blog-list.component';
-import { BlogDetailComponent } from './components/blog-detail/blog-detail.component';
 import { NotFoundComponent } from './components/not-found/not-found.component';
-import { products } from './data/products';
-import { validLocationSlugs } from './data/state-districts';
+import { legacyDistrictStates, validLocationSlugs } from './data/state-districts';
 import {
   CATEGORY_SLUG_MAP,
   THERAPEUTIC_SLUG_MAP,
 } from './data/product-category.config';
-import { blogPosts } from './data/blog-posts';
+import { blogSummaries } from './data/blog-summaries';
 import { LegalComponent } from './components/legal/legal.component';
 
 export function pcdFranchiseMatcher(url: UrlSegment[]): UrlMatchResult | null {
@@ -41,27 +36,6 @@ export function pcdFranchiseMatcher(url: UrlSegment[]): UrlMatchResult | null {
     consumed: url,
     posParams: {
       slug: new UrlSegment(slug, {}),
-    },
-  };
-}
-
-export function productMatcher(url: UrlSegment[]): UrlMatchResult | null {
-  if (url.length !== 2 || url[0].path !== 'products') {
-    return null;
-  }
-
-  const slug = url[1].path;
-
-  const productExists = products.some((product) => product.slug === slug);
-
-  if (!productExists) {
-    return null;
-  }
-
-  return {
-    consumed: url,
-    posParams: {
-      slug: url[1],
     },
   };
 }
@@ -104,27 +78,6 @@ export function therapeuticMatcher(url: UrlSegment[]): UrlMatchResult | null {
   };
 }
 
-export function blogMatcher(url: UrlSegment[]): UrlMatchResult | null {
-  if (url.length !== 2 || url[0].path !== 'blogs') {
-    return null;
-  }
-
-  const slug = url[1].path;
-
-  const exists = blogPosts.some((post) => post.slug === slug);
-
-  if (!exists) {
-    return null;
-  }
-
-  return {
-    consumed: url,
-    posParams: {
-      slug: url[1],
-    },
-  };
-}
-
 const routes: Routes = [
   {
     path: '',
@@ -138,7 +91,7 @@ const routes: Routes = [
   },
   {
     path: 'products',
-    component: ProductsComponent,
+    loadComponent: () => import('./components/products/products.component').then(m => m.ProductsComponent),
     title: 'Products - Rapid Pharmaceuticals',
   },
   {
@@ -158,19 +111,29 @@ const routes: Routes = [
     title: 'Terms & Conditions | Rapid Pharmaceuticals',
     data: { page: 'terms' },
   },
-  { matcher: productMatcher, component: ProductDetailComponent },
+  {
+    path: 'products/:slug',
+    pathMatch: 'full',
+    canMatch: [async (_: Route, segments: UrlSegment[]) => {
+      const { products } = await import('./data/products');
+      return products.some(product => product.slug === segments[1].path);
+    }],
+    loadComponent: () => import('./components/product-detail/product-detail.component').then(m => m.ProductDetailComponent),
+  },
   {
     path: 'blogs',
-    component: BlogListComponent,
+    loadComponent: () => import('./components/blog-list/blog-list.component').then(m => m.BlogListComponent),
     title: 'Blogs - Rapid Pharmaceuticals',
   },
   {
-    matcher: blogMatcher,
-    component: BlogDetailComponent,
+    path: 'blogs/:slug',
+    pathMatch: 'full',
+    canMatch: [(_: Route, segments: UrlSegment[]) => blogSummaries.some(post => post.slug === segments[1].path)],
+    loadComponent: () => import('./components/blog-detail/blog-detail.component').then(m => m.BlogDetailComponent),
   },
   {
     path: 'pcd-pharma-franchise',
-    component: PcdFranchiseComponent,
+    loadComponent: () => import('./components/pcd-franchise/pcd-franchise.component').then(m => m.PcdFranchiseComponent),
     title: 'Best PCD Pharma Franchise Company in India | Rapid Pharmaceuticals',
   },
   {
@@ -178,14 +141,19 @@ const routes: Routes = [
     redirectTo: 'pcd-pharma-franchise',
     pathMatch: 'full',
   },
-  { matcher: pcdFranchiseMatcher, component: PcdFranchiseComponent },
+  ...Array.from(legacyDistrictStates, ([district, state]) => ({
+    path: 'pcd-pharma-franchise-in-' + district,
+    redirectTo: 'pcd-pharma-franchise-in-' + district + '-' + state,
+    pathMatch: 'full' as const,
+  })),
+  { matcher: pcdFranchiseMatcher, loadComponent: () => import('./components/pcd-franchise/pcd-franchise.component').then(m => m.PcdFranchiseComponent) },
   {
     matcher: categoryMatcher,
-    component: ProductsComponent,
+    loadComponent: () => import('./components/products/products.component').then(m => m.ProductsComponent),
   },
   {
     matcher: therapeuticMatcher,
-    component: ProductsComponent,
+    loadComponent: () => import('./components/products/products.component').then(m => m.ProductsComponent),
   },
   {
     path: '**',
