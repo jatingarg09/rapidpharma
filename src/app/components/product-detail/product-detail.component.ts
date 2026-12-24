@@ -8,7 +8,7 @@ import { Product, products } from '../../data/products';
 import { CanonicalService } from '../../services/canonicalService';
 import { LdJsonService } from '../../services/ld-json.service';
 import { Subscription } from 'rxjs';
-import { THERAPEUTIC_SLUG_MAP } from '../../data/product-category.config';
+import { CATEGORY_SLUG_MAP, THERAPEUTIC_SLUG_MAP } from '../../data/product-category.config';
 
 @Component({
   standalone: true,
@@ -85,17 +85,11 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
       '@id': `${productUrl}#product`,
       name: this.product.name,
       sku: this.product.productCode || this.product.slug,
-      mpn: this.product.productCode || this.product.slug,
+      url: productUrl,
       image: [
-        this.product.imageUrl.startsWith('/')
-          ? `https://www.rapidpharmaceuticals.in${this.product.imageUrl}`
-          : `https://www.rapidpharmaceuticals.in/${this.product.imageUrl}`,
+        new URL(this.product.imageUrl, productUrl).href,
         ...(this.product.visualAidUrl
-          ? [
-              this.product.visualAidUrl.startsWith('/')
-                ? `https://www.rapidpharmaceuticals.in${this.product.visualAidUrl}`
-                : `https://www.rapidpharmaceuticals.in/${this.product.visualAidUrl}`,
-            ]
+          ? [new URL(this.product.visualAidUrl, productUrl).href]
           : []),
       ],
       description:
@@ -105,8 +99,6 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
       category: this.product.category,
 
       ...(!isNutra && {
-        proprietaryName: this.product.name,
-        nonProprietaryName: this.product.composition,
         activeIngredient:
           this.product.activeIngredient || this.product.composition,
         dosageForm: this.product.category,
@@ -129,59 +121,20 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
         url: productUrl,
         priceCurrency: 'INR',
         price: this.product.mrp,
-        priceValidUntil: '2027-12-31',
-        availability: 'https://schema.org/InStock',
-        itemCondition: 'https://schema.org/NewCondition',
         seller: {
           '@type': 'Organization',
           name: 'Rapid Pharmaceuticals',
           '@id': 'https://www.rapidpharmaceuticals.in/#organization',
           url: 'https://www.rapidpharmaceuticals.in',
         },
-        hasMerchantReturnPolicy: {
-          '@type': 'MerchantReturnPolicy',
-          applicableCountry: 'IN',
-          returnPolicyCategory:
-            'https://schema.org/MerchantReturnFiniteReturnWindow',
-          merchantReturnDays: 7,
-          returnMethod: 'https://schema.org/ReturnByMail',
-          returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
-        },
-        shippingDetails: {
-          '@type': 'OfferShippingDetails',
-          shippingRate: {
-            '@type': 'MonetaryAmount',
-            value: '0',
-            currency: 'INR',
-          },
-          shippingDestination: {
-            '@type': 'DefinedRegion',
-            addressCountry: 'IN',
-          },
-          deliveryTime: {
-            '@type': 'ShippingDeliveryTime',
-            handlingTime: {
-              '@type': 'QuantitativeValue',
-              minValue: 1,
-              maxValue: 2,
-              unitCode: 'd',
-            },
-            transitTime: {
-              '@type': 'QuantitativeValue',
-              minValue: 2,
-              maxValue: 4,
-              unitCode: 'd',
-            },
-          },
-        },
       },
-      ...(this.product.avgRating && {
+      ...(this.product.avgRating && this.product.reviewCount && {
         aggregateRating: {
           '@type': 'AggregateRating',
           ratingValue: this.product.avgRating,
           bestRating: '5',
           worstRating: '1',
-          reviewCount: this.product.reviewCount || 100,
+          reviewCount: this.product.reviewCount,
         },
       }),
     };
@@ -218,26 +171,6 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
       ],
     };
 
-    // Organization Schema (Authoritative Corporate Identity)
-    const organizationSchema = {
-      '@context': 'https://schema.org/',
-      '@type': 'Organization',
-      '@id': 'https://www.rapidpharmaceuticals.in/#organization',
-      name: 'Rapid Pharmaceuticals',
-      url: 'https://www.rapidpharmaceuticals.in',
-      logo: 'https://www.rapidpharmaceuticals.in/rapidlogo.jpeg',
-      sameAs: [
-        'https://www.linkedin.com/in/rapid-pharmaceuticals-0bbbb739b/',
-        'https://www.facebook.com/profile.php?id=61580937170931',
-        'https://www.instagram.com/rapidpharmaceuticals/',
-      ],
-      address: {
-        '@type': 'PostalAddress',
-        addressCountry: 'IN',
-        addressRegion: 'Punjab',
-      },
-    };
-
     // Comprehensive FAQ Schema (Clinical & PCD Franchise Q&A)
     const allFaqs = this.getAllFaqs();
     const faqSchema = {
@@ -257,7 +190,6 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
     const schemas: any[] = [
       productSchema,
       breadcrumbSchema,
-      organizationSchema,
       faqSchema,
     ];
 
@@ -266,6 +198,14 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.routeSubscription?.unsubscribe();
+    for (const name of ['keywords', 'publisher', 'publish_date', 'last-modified',
+      'product-category', 'active-ingredient', 'twitter:domain']) {
+      this.meta.removeTag(`name='${name}'`);
+    }
+    for (const property of ['product:brand', 'product:price:amount', 'product:price:currency']) {
+      this.meta.removeTag(`property='${property}'`);
+    }
+    this.meta.updateTag({ name: 'author', content: 'Rapid Pharmaceuticals' });
     this.ldJsonService.removeSchema();
   }
 
@@ -280,19 +220,9 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
   }
 
   getCategorySlug(category: string): string {
-    const norm = (category || '').toLowerCase().trim();
-    if (norm.includes('tablet')) return 'tablets';
-    if (norm.includes('injection')) return 'injections';
-    if (norm.includes('eye')) return 'eye-drops';
-    if (norm.includes('drop')) return 'syrup-suspension';
-    if (norm.includes('syrup') || norm.includes('suspension'))
-      return 'syrup-suspension';
-    if (norm.includes('capsule')) return 'capsules';
-    if (norm.includes('respule')) return 'respules';
-    if (norm.includes('gel') || norm.includes('ointment'))
-      return 'gel-ointment';
-    if (norm.includes('sachet')) return 'sachets';
-    return 'tablets';
+    return Object.keys(CATEGORY_SLUG_MAP).find(
+      slug => CATEGORY_SLUG_MAP[slug] === category,
+    ) ?? '';
   }
 
   getTherapeuticSlug(medicalCategory?: string): string {
@@ -358,11 +288,9 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
       this.product.metaDescription ||
       `${this.product.name} containing ${this.product.composition} — high-quality medicines by Rapid Pharmaceuticals, available for PCD franchise.`;
 
-    const imageUrl = this.product.imageUrl
-      ? `https://www.rapidpharmaceuticals.in${this.product.imageUrl}`
-      : 'https://www.rapidpharmaceuticals.in/assets/og-image.jpg';
     const productUrl = `https://www.rapidpharmaceuticals.in/products/${this.product.slug}`;
 
+    const imageUrl = new URL(this.product.imageUrl || '/rapidlogo.jpeg', productUrl).href;
     this.title.setTitle(pageTitle);
     this.meta.updateTag({ name: 'description', content: pageDescription });
 

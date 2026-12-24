@@ -4,6 +4,7 @@ export const CATEGORY_SLUG_MAP: Record<string, string> = {
   'syrup-suspension': 'Syrup/Suspension',
   'syrups-suspensions': 'Syrup/Suspension',
   capsules: 'Capsules',
+  drops: 'Drops',
   'eye-drops': 'Eye Drops',
   respules: 'Respules',
   'gel-ointment': 'Gel/Ointment',

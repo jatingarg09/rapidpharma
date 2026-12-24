@@ -286,7 +286,9 @@ export class ProductsComponent implements OnInit, OnDestroy {
       this.categories = ['All', ...new Set(products.map((p) => p.category))];
 
       this.route.paramMap.subscribe((params) => {
-        const categorySlug = params.get('categorySlug');
+        const requestedCategory = params.get('categorySlug');
+        const categorySlug = requestedCategory === 'syrups-suspensions'
+          ? 'syrup-suspension' : requestedCategory;
         const typeSlug = params.get('typeSlug');
         this.metaService.updateTag({
           name: 'robots',

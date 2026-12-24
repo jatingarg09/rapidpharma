@@ -614,7 +614,7 @@ export class PcdFranchiseComponent implements OnInit, OnDestroy {
     this.meta.updateTag({ property: 'og:title', content: title });
     this.meta.updateTag({ property: 'og:description', content: description });
     this.meta.updateTag({ property: 'og:url', content: url });
-    this.meta.updateTag({ property: 'og:type', content: 'article' });
+    this.meta.updateTag({ property: 'og:type', content: 'website' });
     this.meta.updateTag({
       property: 'og:image',
       content: 'https://www.rapidpharmaceuticals.in/pcd1.webp',
@@ -626,6 +626,10 @@ export class PcdFranchiseComponent implements OnInit, OnDestroy {
     this.meta.updateTag({ name: 'twitter:title', content: title });
     this.meta.updateTag({ name: 'twitter:description', content: description });
 
+    this.meta.updateTag({
+      name: 'twitter:image',
+      content: 'https://www.rapidpharmaceuticals.in/pcd1.webp',
+    });
     this.canonicalService.setCanonicalURL(url);
 
     const faqs = district
@@ -685,26 +689,6 @@ export class PcdFranchiseComponent implements OnInit, OnDestroy {
                   ]
                 : []),
             ],
-          },
-        },
-        {
-          '@type': 'Article',
-          '@id': `${url}#article`,
-          headline: title,
-          description: description,
-          publisher: {
-            '@type': 'Organization',
-            name: 'Rapid Pharmaceuticals',
-            logo: {
-              '@type': 'ImageObject',
-              url: 'https://www.rapidpharmaceuticals.in/rapidlogo.jpeg',
-            },
-          },
-          mainEntityOfPage: url,
-          image: 'https://www.rapidpharmaceuticals.in/pcd1.webp',
-          author: {
-            '@type': 'Organization',
-            name: 'Rapid Pharmaceuticals',
           },
         },
         {

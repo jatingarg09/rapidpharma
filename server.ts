@@ -1,26 +1,17 @@
 import 'zone.js/node';
 import express from 'express';
-import { join, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
 import { CommonEngine } from '@angular/ssr';
 import { APP_BASE_HREF } from '@angular/common';
 import { legacyDistrictStates } from './src/app/data/state-districts';
 import bootstrap from './src/main.server';
-import { existsSync, readFileSync } from 'node:fs';
-
-// Get correct directory of compiled server file
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+import { readFileSync } from 'node:fs';
 
 const server = express();
 const commonEngine = new CommonEngine();
 
-const distFolder = join(process.cwd(), 'public');
-const indexHtml = existsSync(join(distFolder, 'index.original.html'))
-  ? 'index.original.html'
-  : 'index.html';
-
-const template = readFileSync(join(distFolder, indexHtml), 'utf-8');
+const distFolder = join(process.cwd(), 'dist/rapid-pharmaceuticals/browser');
+const template = readFileSync(join(distFolder, 'index.html'), 'utf-8');
 
 server.get('/franchise', (req, res) => {
   res.redirect(301, '/pcd-pharma-franchise');
@@ -33,20 +24,20 @@ for (const [district, state] of legacyDistrictStates) {
   });
 }
 
-server.get(['/sitemap.xml', '/sitemaps/*.xml'], express.static(distFolder, {
-  maxAge: '1h',
+// Only fingerprinted build assets are safe to cache across releases.
+server.get('*.*', express.static(distFolder, {
+  index: false,
+  redirect: false,
+  setHeaders(res, file) {
+    const hashed = /-[A-Z0-9]{8}\.(js|css)$/.test(file);
+    res.setHeader('Cache-Control', hashed
+      ? 'public, max-age=31536000, immutable'
+      : 'public, max-age=0, must-revalidate');
+  },
 }));
 
-server.get(
-  '*.*',
-  express.static(distFolder, {
-    maxAge: '1y',
-  }),
-);
-
-// 2️⃣ Angular SSR route
-
 server.get('*', async (req, res, next) => {
+  res.setHeader('Cache-Control', 'no-store');
   try {
     const html = await commonEngine.render({
       bootstrap,
@@ -68,13 +59,5 @@ server.get('*', async (req, res, next) => {
     next(err);
   }
 });
-
-// 3️⃣ Start server
-if (require.main === module) {
-  const port = process.env['PORT'] || 4000;
-  server.listen(port, () => {
-    console.log(`✅ Local server running at http://localhost:${port}`);
-  });
-}
 
 export default server;

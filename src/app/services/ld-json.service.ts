@@ -22,7 +22,7 @@ export class LdJsonService {
     const script = this.renderer.createElement('script');
     script.id = 'app-schema-jsonld';
     script.type = 'application/ld+json';
-    const textNode = this.renderer.createText(JSON.stringify(schema));
+    const textNode = this.renderer.createText(JSON.stringify(schema).replace(/</g, '\\u003c'));
     this.renderer.appendChild(script, textNode);
     this.renderer.appendChild(this.document.head, script);
   }

@@ -7,12 +7,7 @@
     <priority>1.0</priority>
   </url>
 
-  <!-- Franchise Landing -->
   <url>
-    <loc>https://www.rapidpharmaceuticals.in/franchise</loc>
-    <priority>0.9</priority>
-  </url>
-   <url>
     <loc>https://www.rapidpharmaceuticals.in/products</loc>
     <priority>0.9</priority>
   </url>
@@ -100,6 +95,11 @@
   </url>
   <url>
     <loc>https://www.rapidpharmaceuticals.in/category/capsules</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.rapidpharmaceuticals.in/category/drops</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>

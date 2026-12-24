@@ -16,7 +16,7 @@
   ],
   "functions": {
     "api/index.js": {
-      "includeFiles": "public/**"
+      "includeFiles": "dist/rapid-pharmaceuticals/**"
     }
   }
 }
