@@ -108,7 +108,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     const title = 'Rapid Pharmaceuticals | PCD Pharma Franchise in India';
 
     const description =
-      'Rapid Pharmaceuticals has supplied medicines from Dhuri, Punjab since 1997. Browse our product catalogue and explore PCD pharma franchise options across India.';
+      'Rapid Pharmaceuticals is a pharmaceutical distributor and PCD Pharma Franchise company in India offering quality medicines, monopoly rights and promotional support.';
 
     const url = 'https://www.rapidpharmaceuticals.in/';
     const image = 'https://www.rapidpharmaceuticals.in/rapidlogo.jpeg';
