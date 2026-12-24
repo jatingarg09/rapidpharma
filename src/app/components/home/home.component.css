@@ -1,17 +1,17 @@
 /* Global Home Page Variables */
 .home-page {
-  --navy: var(--rp-navy, #03045e);
-  --navy-dark: var(--rp-navy-dark, #02033b);
-  --cyan: var(--rp-blue-primary, #0077b6);
-  --cyan-vibrant: var(--rp-cyan-vibrant, #00b4d8);
-  --cyan-light: var(--rp-cyan-subtle, #e0f2fe);
-  --cyan-lightest: var(--rp-cyan-lightest, #f0f9ff);
-  --text-dark: var(--rp-slate-900, #0f172a);
-  --text-muted: var(--rp-slate-700, #334155);
-  --bg-light: var(--rp-slate-50, #f8fafc);
-  --bg-gray: var(--rp-slate-100, #f1f5f9);
+  --navy: var(--rp-navy);
+  --navy-dark: var(--rp-navy-dark);
+  --cyan: var(--rp-blue-primary);
+  --cyan-vibrant: var(--rp-cyan-vibrant);
+  --cyan-light: var(--rp-cyan-subtle);
+  --cyan-lightest: var(--rp-cyan-lightest);
+  --text-dark: var(--rp-slate-900);
+  --text-muted: var(--rp-slate-700);
+  --bg-light: var(--rp-slate-50);
+  --bg-gray: var(--rp-slate-100);
   --white: #ffffff;
-  
+
   font-family: 'Inter', 'Roboto', sans-serif;
   color: var(--text-dark);
   background-color: var(--white);
@@ -143,8 +143,8 @@
 .home-metrics {
   background-color: var(--bg-light);
   padding: 2.5rem 0;
-  border-top: 1px solid var(--rp-slate-200, #e2e8f0);
-  border-bottom: 1px solid var(--rp-slate-200, #e2e8f0);
+  border-top: 1px solid var(--rp-slate-200);
+  border-bottom: 1px solid var(--rp-slate-200);
 }
 
 .metrics-grid {
@@ -438,7 +438,7 @@
 
 /* Refined Brand CTA Banner */
 .home-cta {
-  background: linear-gradient(135deg, var(--rp-cyan-lightest, #f0f9ff) 0%, var(--rp-cyan-subtle, #e0f2fe) 50%, #eff6ff 100%);
+  background: linear-gradient(135deg, var(--rp-cyan-lightest) 0%, var(--rp-cyan-subtle) 50%, #eff6ff 100%);
   color: var(--navy);
   padding: 3rem 0;
   border-top: 3px solid transparent;
@@ -504,7 +504,7 @@
   background: var(--white);
   padding: 2.2rem;
   border-radius: 14px;
-  border: 1px solid var(--rp-slate-200, #e2e8f0);
+  border: 1px solid var(--rp-slate-200);
   border-left: 4px solid var(--cyan);
   box-shadow: 0 10px 25px -5px rgba(3, 4, 94, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
 }
@@ -539,11 +539,11 @@
     grid-template-columns: 1fr;
     gap: 3rem;
   }
-  
+
   .services-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  
+
   .metric-item {
     padding: 1rem;
     border-bottom: 1px solid #e2e8f0;
@@ -557,11 +557,11 @@
   .section-title {
     font-size: 1.8rem;
   }
-  
+
   .cta-content h2 {
     font-size: 1.6rem;
   }
-  
+
   .home-welcome, .home-services, .home-products, .home-cta, .home-blogs {
     padding: 2rem 0;
   }
@@ -577,7 +577,7 @@
   .cta-buttons {
     flex-direction: column;
   }
-  
+
   .btn-primary, .btn-secondary, .btn-primary-inverse, .btn-outline-inverse {
     width: 100%;
     text-align: center;
@@ -587,271 +587,5 @@
 @media (max-width: 480px) {
   .cta-content h2 {
     font-size: 1.4rem;
-  }
-}
-
-/* ==========================================
-   Portfolio Navigation Section (Homepage)
-   ========================================== */
-.home-portfolio-nav {
-  padding: 3rem 0;
-  background-color: var(--bg-light);
-  border-top: 1px solid #e2e8f0;
-  border-bottom: 1px solid #e2e8f0;
-}
-
-.seo-browse-container.homepage-version {
-  margin-top: 0;
-  padding: 0;
-  background: transparent;
-  border-radius: 0;
-  box-shadow: none;
-  border: none;
-}
-
-.seo-browse-subheading {
-  font-size: 1.15rem;
-  color: var(--text-muted);
-  max-width: 700px;
-  margin: 0 auto 2rem auto;
-  line-height: 1.6;
-  text-align: center;
-}
-
-.seo-browse-grid {
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 2rem;
-}
-
-.seo-browse-card-group {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.group-title {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--navy);
-  margin: 0;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  position: relative;
-  padding-bottom: 0.75rem;
-}
-
-.group-title::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 45px;
-  height: 3px;
-  background: linear-gradient(90deg, var(--cyan) 0%, var(--cyan-light) 100%);
-  border-radius: 2px;
-}
-
-.group-icon {
-  color: var(--cyan);
-  font-size: 22px;
-  width: 22px;
-  height: 22px;
-}
-
-/* Dosage Form Grid */
-.dosage-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.75rem;
-}
-
-.dosage-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 1.25rem 0.5rem;
-  background-color: var(--white);
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  text-decoration: none;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  cursor: pointer;
-  text-align: center;
-}
-
-.dosage-card .card-icon {
-  font-size: 26px;
-  width: 26px;
-  height: 26px;
-  color: var(--cyan);
-  margin-bottom: 0.5rem;
-  transition: transform 0.25s ease;
-}
-
-.dosage-card .card-title {
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--text-dark);
-}
-
-.dosage-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--cyan);
-  box-shadow: 0 10px 20px -5px rgba(0, 119, 182, 0.12);
-}
-
-.dosage-card:hover .card-icon {
-  transform: scale(1.15);
-}
-
-/* Therapeutic Class Flex */
-.segment-flex {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-}
-
-.segment-pill {
-  display: inline-block;
-  padding: 0.5rem 1.1rem;
-  text-decoration: none;
-  font-size: 0.85rem;
-  font-weight: 600;
-  border-radius: 30px;
-  border: 1px solid transparent;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.segment-pill:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
-}
-
-/* Color Coding for Segments (High-Contrast WCAG AAA) */
-.segment-antibiotics {
-  background-color: #eff6ff;
-  color: #1d4ed8;
-  border-color: #bfdbfe;
-}
-.segment-antibiotics:hover { border-color: #1d4ed8; }
-
-.segment-gastro {
-  background-color: #ecfdf5;
-  color: #047857;
-  border-color: #a7f3d0;
-}
-.segment-gastro:hover { border-color: #047857; }
-
-.segment-cough {
-  background-color: #ecfeff;
-  color: #0e7490;
-  border-color: #a5f3fc;
-}
-.segment-cough:hover { border-color: #0e7490; }
-
-.segment-vitamins {
-  background-color: #fffbeb;
-  color: #b45309;
-  border-color: #fde68a;
-}
-.segment-vitamins:hover { border-color: #b45309; }
-
-.segment-nsaid {
-  background-color: #fff1f2;
-  color: #be123c;
-  border-color: #fecdd3;
-}
-.segment-nsaid:hover { border-color: #be123c; }
-
-.segment-antacids {
-  background-color: #f5f3ff;
-  color: #6d28d9;
-  border-color: #ddd6fe;
-}
-.segment-antacids:hover { border-color: #6d28d9; }
-
-.segment-probiotics {
-  background-color: #f0fdf4;
-  color: #15803d;
-  border-color: #bbf7d0;
-}
-.segment-probiotics:hover { border-color: #15803d; }
-
-.segment-gyne {
-  background-color: #fdf2f8;
-  color: #be185d;
-  border-color: #fbcfe8;
-}
-.segment-gyne:hover { border-color: #be185d; }
-
-.segment-urology {
-  background-color: #eef2ff;
-  color: #4338ca;
-  border-color: #c7d2fe;
-}
-.segment-urology:hover { border-color: #4338ca; }
-
-.segment-cardio {
-  background-color: #faf5ff;
-  color: #7e22ce;
-  border-color: #e9d5ff;
-}
-.segment-cardio:hover { border-color: #7e22ce; }
-
-.segment-diabetic {
-  background-color: #f0fdfa;
-  color: #0f766e;
-  border-color: #99f6e4;
-}
-.segment-diabetic:hover { border-color: #0f766e; }
-
-.segment-ophthalmic {
-  background-color: #f0f9ff;
-  color: #0369a1;
-  border-color: #bae6fd;
-}
-.segment-ophthalmic:hover { border-color: #0369a1; }
-
-.segment-vertigo {
-  background-color: #fdf4ff;
-  color: #86198f;
-  border-color: #f5d0fe;
-}
-.segment-vertigo:hover { border-color: #86198f; }
-
-.segment-psychiatric {
-  background-color: #f8fafc;
-  color: #334155;
-  border-color: #e2e8f0;
-}
-.segment-psychiatric:hover { border-color: #334155; }
-
-/* Responsive adjustments */
-@media (max-width: 991px) {
-  .seo-browse-grid {
-    grid-template-columns: 1fr;
-    gap: 3rem;
-  }
-  .dosage-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-@media (max-width: 768px) {
-  .home-portfolio-nav {
-    padding: 2rem 0;
-  }
-}
-
-@media (max-width: 600px) {
-  .dosage-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.5rem;
-  }
-  .dosage-card {
-    padding: 1rem 0.5rem;
   }
 }

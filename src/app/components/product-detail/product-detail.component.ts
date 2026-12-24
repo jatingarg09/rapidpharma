@@ -15,7 +15,7 @@ import { CATEGORY_SLUG_MAP, THERAPEUTIC_SLUG_MAP } from '../../data/product-cate
   imports: [CommonModule, RouterModule, MatIconModule],
   selector: 'app-product-detail',
   templateUrl: './product-detail.component.html',
-  styleUrls: ['./product-detail.component.css'],
+  styleUrls: ['./product-detail.component.css', './product-information.css', './product-resources.css'],
 })
 export class ProductDetailComponent implements OnInit, OnDestroy {
   product!: Product;

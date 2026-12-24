@@ -227,7 +227,7 @@
           <div class="product-card" *ngFor="let product of displayedProducts">
             <a [routerLink]="['/products', product.slug]" class="product-link">
               <div class="product-image-wrapper">
-                <img [src]="product.image" alt="{{ product.name }}" loading="lazy" width="250" height="200" />
+                <img [src]="product.image" alt="{{ product.name }}" loading="lazy" decoding="async" width="250" height="200" />
               </div>
               <h3>{{ product.name }}</h3>
               <p>{{ product.description }}</p>
@@ -249,7 +249,7 @@
         <div class="blog-card" *ngFor="let post of latestBlogs">
           <a [routerLink]="['/blogs', post.slug]" class="blog-link">
             <div class="blog-image-wrapper">
-              <img [src]="post.imageUrl" [alt]="post.title" loading="lazy" width="400" height="250" />
+              <img [src]="post.imageUrl" [alt]="post.title" loading="lazy" decoding="async" width="400" height="250" />
             </div>
             <div class="blog-card-content">
               <span class="blog-date"><mat-icon>calendar_today</mat-icon> {{ post.date | date:'mediumDate' }}</span>

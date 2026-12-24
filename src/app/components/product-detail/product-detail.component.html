@@ -19,7 +19,7 @@
   <div class="product-main">
     <div class="product-gallery">
       <div class="main-image-container" [class.visual-aid-active]="selectedImageUrl === product.visualAidUrl">
-        <img [src]="selectedImageUrl" [alt]="selectedImageAlt" class="main-product-image" loading="lazy" />
+        <img [src]="selectedImageUrl" [alt]="selectedImageAlt" class="main-product-image" loading="eager" fetchpriority="high" />
         <a [href]="product.visualAidUrl" target="_blank" class="download-aid-btn"
           *ngIf="selectedImageUrl === product.visualAidUrl" title="Open Full-Resolution Visual Aid">
           <mat-icon>open_in_new</mat-icon> View Full-Res
@@ -42,11 +42,13 @@
       <div class="gallery-thumbnails" *ngIf="product.visualAidUrl">
         <div class="thumbnail-item" [class.active]="selectedImageUrl === product.imageUrl"
           (click)="selectImage('product')">
-          <img [src]="product.imageUrl" [alt]="product.name" />
+          <img loading="lazy" decoding="async" [src]="product.imageUrl" [alt]="product.name" />
         </div>
         <div class="thumbnail-item" [class.active]="selectedImageUrl === product.visualAidUrl"
           (click)="selectImage('visualAid')">
-          <img [src]="product.visualAidUrl" [alt]="product.name + ' Visual Aid'" />
+          <img #aidPreview loading="lazy" decoding="async" fetchpriority="low"
+            [src]="'/aid-thumbnails/' + product.slug + '.webp'"
+            (error)="aidPreview.getAttribute('src') !== product.visualAidUrl && (aidPreview.src = product.visualAidUrl)" [alt]="product.name + ' Visual Aid'" />
         </div>
       </div>
     </div>
@@ -424,7 +426,7 @@
     <div class="similar-grid">
       <a class="similar-card" *ngFor="let p of similarProducts" [routerLink]="['/products', p.slug]"
         [attr.aria-label]="'View details for ' + p.name">
-        <img [src]="p.imageUrl" [alt]="p.name + ' - ' + p.composition" loading="lazy" />
+        <img [src]="p.imageUrl" [alt]="p.name + ' - ' + p.composition" loading="lazy" decoding="async" />
         <h3>{{ p.name }}</h3>
         <p class="product-composition">{{ p.composition }}</p>
       </a>

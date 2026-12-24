@@ -39,7 +39,7 @@ export interface ProductDosageCategory {
   imports: [CommonModule, RouterModule, MatIconModule],
   selector: 'app-pcd-franchise',
   templateUrl: './pcd-franchise.component.html',
-  styleUrls: ['./pcd-franchise.component.css'],
+  styleUrls: ['./pcd-franchise.component.css', './locations.css'],
 })
 export class PcdFranchiseComponent implements OnInit, OnDestroy {
   locations: Location[] = [
