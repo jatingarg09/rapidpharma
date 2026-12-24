@@ -18,47 +18,52 @@
           <div class="form-fields">
             <div class="form-row">
               <label for="name">Full Name</label>
-              <input [readOnly]="sending" id="name" type="text" formControlName="name" placeholder="John Doe" />
-              <div *ngIf="submitted && contactForm.controls['name'].invalid" class="error">
+              <input [readOnly]="sending" id="name" aria-describedby="name-error"
+                [attr.aria-invalid]="submitted && contactForm.controls['name'].invalid" type="text" formControlName="name" placeholder="John Doe" />
+              <div id="name-error" *ngIf="submitted && contactForm.controls['name'].invalid" class="error">
                 Name is required
               </div>
             </div>
 
             <div class="form-row">
               <label for="email">Email Address</label>
-              <input [readOnly]="sending" id="email" type="email" formControlName="email" placeholder="john@example.com" />
-              <div *ngIf="submitted && contactForm.controls['email'].invalid" class="error">
+              <input [readOnly]="sending" id="email" aria-describedby="email-error"
+                [attr.aria-invalid]="submitted && contactForm.controls['email'].invalid" type="email" formControlName="email" placeholder="john@example.com" />
+              <div id="email-error" *ngIf="submitted && contactForm.controls['email'].invalid" class="error">
                 Valid email is required
               </div>
             </div>
 
             <div class="form-row">
-              <label for="phone">Phone Number</label>
-              <input [readOnly]="sending" id="phone" type="text" formControlName="phone" placeholder="+91 XXXXX XXXXX" />
-              <div *ngIf="submitted && contactForm.controls['phone'].invalid" class="error">
-                Valid phone number is required
+              <label for="phone">Phone Number (optional)</label>
+              <input [readOnly]="sending" id="phone" aria-describedby="phone-error"
+                [attr.aria-invalid]="submitted && contactForm.controls['phone'].invalid" type="tel" inputmode="numeric" autocomplete="tel-national" formControlName="phone" placeholder="9876543210" />
+              <div id="phone-error" *ngIf="submitted && contactForm.controls['phone'].invalid" class="error">
+                Enter 10 digits starting with 6–9, without +91 or spaces.
               </div>
             </div>
 
             <div class="form-row">
               <label for="message">Your Message</label>
-              <textarea [readOnly]="sending" id="message" rows="5" formControlName="message" placeholder="How can we help you?"></textarea>
-              <div *ngIf="submitted && contactForm.controls['message'].invalid" class="error">
+              <textarea [readOnly]="sending" id="message" aria-describedby="message-error"
+                [attr.aria-invalid]="submitted && contactForm.controls['message'].invalid" rows="5" formControlName="message" placeholder="How can we help you?"></textarea>
+              <div id="message-error" *ngIf="submitted && contactForm.controls['message'].invalid" class="error">
                 Message is required
               </div>
             </div>
           </div>
 
-          <p *ngIf="sendFailed" role="alert" class="error">
-            We couldn't send your request. Your details are still here. Please try again.
+          <p *ngIf="submitted && contactForm.invalid" role="alert" class="error">
+            Please correct the highlighted fields above before sending.
           </p>
+          <p *ngIf="sendError" role="alert" class="error">{{ sendError }}</p>
           <button type="submit" class="btn-primary submit-btn" [disabled]="sending">
-            {{ sending ? 'Sending…' : sendFailed ? 'Retry' : 'Submit Request' }}
+            {{ sending ? 'Sending…' : sendError ? 'Retry' : 'Submit Request' }}
           </button>
         </form>
 
         <!-- Success Popup -->
-        <div *ngIf="showPopup" class="popup-success">
+        <div *ngIf="showPopup" class="popup-success" role="status">
           <mat-icon>check_circle</mat-icon>
           <div class="popup-content">
             <strong>Request Received!</strong>

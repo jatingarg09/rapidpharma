@@ -16,7 +16,8 @@ export class ContactComponent implements OnInit {
   contactForm: FormGroup;
   submitted = false;
   sending = false;
-  sendFailed = false;
+  sendError = '';
+  private readonly requestTimeoutMs = 15_000;
   showPopup = false; // Add popup flag
 
   constructor(
@@ -26,10 +27,10 @@ export class ContactComponent implements OnInit {
     private canonicalService: CanonicalService,
   ) {
     this.contactForm = this.fb.group({
-      name: ['', Validators.required],
+      name: ['', [Validators.required, Validators.pattern(/\S/)]],
       email: ['', [Validators.required, Validators.email]],
       phone: ['', [Validators.pattern(/^[6-9]\d{9}$/)]],
-      message: ['', Validators.required],
+      message: ['', [Validators.required, Validators.pattern(/\S/)]],
       time: [''],
     });
   }
@@ -82,22 +83,42 @@ export class ContactComponent implements OnInit {
   async onSubmit() {
     if (this.sending || !isPlatformBrowser(this.platformId)) return;
     this.submitted = true;
-    if (this.contactForm.invalid) return;
+    this.sendError = '';
+    this.showPopup = false;
+    if (this.contactForm.invalid) {
+      this.contactForm.markAllAsTouched();
+      return;
+    }
 
     this.sending = true;
-    this.sendFailed = false;
-    this.showPopup = false;
+    const timeoutError = new Error('EmailJS request timed out');
+    let timer: number | undefined;
     try {
-      await emailjs.send(
+      const request = emailjs.send(
         'service_btcpt2j',
         'template_ofwcgmv',
         { ...this.contactForm.value, time: new Date().toLocaleString() },
         'fu9yESWivu9LZ56rt',
       );
-    } catch {
-      this.sendFailed = true;
+      const timeout = new Promise<never>((_, reject) => {
+        timer = window.setTimeout(() => reject(timeoutError), this.requestTimeoutMs);
+      });
+      await Promise.race([request, timeout]);
+    } catch (error) {
+      // The SDK cannot cancel a pending send. Never retry automatically.
+      const timedOut = error === timeoutError;
+      const status = (error as { status?: number } | null)?.status;
+      console.error('EmailJS submission failed', { timedOut, status });
+      if (timedOut) {
+        this.sendError = 'No confirmation after 15 seconds. Your request may still arrive. Retrying could send it twice.';
+      } else if (status === 429) {
+        this.sendError = 'Too many requests. Please wait a minute before retrying.';
+      } else {
+        this.sendError = 'We could not send your request. Your details are saved on this page. Please retry or contact us by phone.';
+      }
       return;
     } finally {
+      window.clearTimeout(timer);
       this.sending = false;
     }
 

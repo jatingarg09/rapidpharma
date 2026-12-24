@@ -78,6 +78,11 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
     // Main Product Schema (Merchant Listings & Rich Snippet Compliant)
     const isNutra = this.isNutraceutical();
 
+    // Published catalog records are treated as active until a stock feed is available.
+    // Use a rolling 30-day MRP window, independent of medicine expiry dates.
+    const validThrough = new Date();
+    validThrough.setUTCDate(validThrough.getUTCDate() + 30);
+
     // Combined Product and Drug Schema
     const productSchema: any = {
       '@context': 'https://schema.org/',
@@ -85,6 +90,7 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
       '@id': `${productUrl}#product`,
       name: this.product.name,
       sku: this.product.productCode || this.product.slug,
+      mpn: this.product.productCode,
       url: productUrl,
       image: [
         new URL(this.product.imageUrl, productUrl).href,
@@ -121,6 +127,30 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
         url: productUrl,
         priceCurrency: 'INR',
         price: this.product.mrp,
+        availability: 'https://schema.org/InStock',
+        priceValidUntil: validThrough.toISOString().slice(0, 10),
+        shippingDetails: {
+          '@type': 'OfferShippingDetails',
+          name: 'Pan-India Express Dispatch',
+          description: 'Same-day or 24-48 hour dispatch with tracked road & air cargo partners.',
+          shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'IN' },
+          deliveryTime: {
+            '@type': 'ShippingDeliveryTime',
+            handlingTime: {
+              '@type': 'QuantitativeValue',
+              minValue: 0,
+              maxValue: 2,
+              unitCode: 'DAY',
+            },
+          },
+        },
+        hasMerchantReturnPolicy: {
+          '@type': 'MerchantReturnPolicy',
+          applicableCountry: 'IN',
+          returnPolicyCategory: 'https://schema.org/MerchantReturnUnspecified',
+          merchantReturnLink: 'https://www.rapidpharmaceuticals.in/terms-and-conditions',
+          description: 'Returns are governed by applicable law and the commercial terms agreed for each transaction.',
+        },
         seller: {
           '@type': 'Organization',
           name: 'Rapid Pharmaceuticals',
