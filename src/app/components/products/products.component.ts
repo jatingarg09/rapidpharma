@@ -328,7 +328,7 @@ export class ProductsComponent implements OnInit, OnDestroy {
               `Explore our high-quality range of ${matchedCategoryName.toLowerCase()} pharmaceutical formulations.`;
 
             // Set SEO
-            const seoTitle = `${matchedCategoryName} for PCD Franchise | Rapid Pharmaceuticals`;
+            const seoTitle = `${matchedCategoryName} Manufacturers & PCD Franchise | Rapid Pharmaceuticals`;
             const seoDesc =
               CATEGORY_META_DESC_MAP[matchedCategoryName] || this.pageSubtitle;
             this.titleService.setTitle(seoTitle);
@@ -380,7 +380,7 @@ export class ProductsComponent implements OnInit, OnDestroy {
               `High-quality ${displayType.toLowerCase()} formulations by WHO-GMP certified manufacturers. Sourced from trusted partners for PCD Pharma franchise and wholesale distribution.`;
 
             // Set SEO
-            const seoTitle = `${displayType} for PCD Franchise | Rapid Pharmaceuticals`;
+            const seoTitle = `${displayType} Manufacturers & PCD Franchise | Rapid Pharmaceuticals`;
             const seoDesc =
               THERAPEUTIC_META_DESC_MAP[matchedTypeName] || this.pageSubtitle;
             this.titleService.setTitle(seoTitle);
