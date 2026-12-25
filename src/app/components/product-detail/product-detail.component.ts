@@ -1,3 +1,5 @@
+import { AnalyticsService } from '../../services/analytics.service';
+import { ResponsiveImageDirective } from '../../responsive-image.directive';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
@@ -10,21 +12,43 @@ import { LdJsonService } from '../../services/ld-json.service';
 import { Subscription } from 'rxjs';
 import { CATEGORY_SLUG_MAP, THERAPEUTIC_SLUG_MAP } from '../../data/product-category.config';
 
+// Related catalog entries across dosage forms or classifications. These are
+// portfolio links, not advice to substitute one medicine for another.
+const relatedCodes = new Map<string, string>([
+  ['RPH-PFC-SYP200', 'RPH-PRO-FC-IRON'], // PRO FC syrup and tablets
+  ['RPH-CFD-DCC', 'RPH-MON-LEV-10'], // Respiratory range
+  ['RPH-RPB-CAP', 'RPH-ZYM-50-10'], // Digestive health
+]);
+
+// Link only formulations covered by a published article.
+const compositionArticles = new Map<string, string>([
+  ['AZIRAP-500', 'azithromycin-500mg-tablet-uses-benefits-safety'],
+  ['RAPIFUR', 'nitrofurantoin-uses-benefits-side-effects-safety'],
+  ['D3NOW', 'vitamin-d3-deficiency-symptoms-benefits-india'],
+  ['D3NOW NANO', 'vitamin-d3-deficiency-symptoms-benefits-india'],
+  ['RAPMOX-CV', 'amoxicillin-clavulanic-acid-uses-side-effects'],
+  ['RAPMOX CV', 'amoxicillin-clavulanic-acid-uses-side-effects'],
+  ...['CEFIMELT-100DT', 'CEFIMELT-200LB', 'CEFIMELT-S 1.5', 'CEFIMELT LB 50', 'CEFIMELT 1GM']
+    .map(name => [name, 'cefixime-ceftriaxone-uses-benefits-cefimelt-range'] as const),
+]);
+
 @Component({
   standalone: true,
-  imports: [CommonModule, RouterModule, MatIconModule],
+  imports: [ResponsiveImageDirective, CommonModule, RouterModule, MatIconModule],
   selector: 'app-product-detail',
   templateUrl: './product-detail.component.html',
-  styleUrls: ['./product-detail.component.css'],
+  styleUrls: ['./product-detail.component.css', './product-information.css', './product-resources.css'],
 })
 export class ProductDetailComponent implements OnInit, OnDestroy {
   product!: Product;
   similarProducts: Product[] = [];
+  compositionArticle?: string;
   selectedImageUrl: string = '';
   selectedImageAlt: string = '';
   private routeSubscription?: Subscription;
 
   constructor(
+    private analytics: AnalyticsService,
     private route: ActivatedRoute,
     public router: Router,
     private meta: Meta,
@@ -55,19 +79,24 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
     this.selectedImageUrl = this.product.imageUrl;
     this.selectedImageAlt = this.product.imageAlt || this.product.name;
 
-    const sameTherapeutic = products.filter(
-      (p) =>
-        p.slug !== slug && p.therapeuticClass === this.product.therapeuticClass,
-    );
+    this.compositionArticle = compositionArticles.get(found.name);
 
-    const sameCategory = products.filter(
-      (p) =>
-        p.slug !== slug &&
-        p.category === this.product.category &&
-        !sameTherapeutic.some((item) => item.slug === p.slug),
+    // Start after the current item so equally relevant matches rotate across the catalog.
+    const index = products.indexOf(found);
+    const candidates = [...products.slice(index + 1), ...products.slice(0, index)];
+    const sameTherapy = candidates.filter(p => p.therapeuticClass === found.therapeuticClass);
+    const sameForm = candidates.filter(p =>
+      p.category === found.category && p.therapeuticClass !== found.therapeuticClass
     );
+    const byMedicalCategory = candidates.filter(p =>
+      found.medicalCategory && p.medicalCategory === found.medicalCategory
+    );
+    const relatedCode = found.productCode && relatedCodes.get(found.productCode);
+    const related = relatedCode ? candidates.filter(p => p.productCode === relatedCode) : [];
+    // Keep the existing number of card slots and prioritize therapeutic relevance.
+    const slots = Math.min(4, sameTherapy.length + sameForm.length);
+    this.similarProducts = [...new Set([...sameTherapy, ...byMedicalCategory, ...related, ...sameForm])].slice(0, slots);
 
-    this.similarProducts = [...sameTherapeutic, ...sameCategory].slice(0, 4);
     // 3) Always set meta tags (works server-side)
     this.setMetaTags();
 
@@ -264,16 +293,7 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
   }
 
   trackWhatsAppClick(label: string): void {
-    if (
-      typeof window !== 'undefined' &&
-      typeof (window as any).gtag === 'function'
-    ) {
-      (window as any).gtag('event', 'whatsapp_click', {
-        event_category: 'engagement',
-        event_label: label,
-        product_name: this.product.name,
-      });
-    }
+    this.analytics.track('whatsapp_click', label, this.analytics.sourcePage, this.product.name);
   }
 
   getWhatsAppInquiryUrl(): string {

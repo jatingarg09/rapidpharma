@@ -111,6 +111,7 @@ export class AboutComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.metaService.removeTag("name='keywords'");
     this.ldJsonService.removeSchema();
   }
 }

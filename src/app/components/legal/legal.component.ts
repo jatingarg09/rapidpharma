@@ -1,3 +1,4 @@
+import { AnalyticsService } from '../../services/analytics.service';
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
@@ -15,6 +16,7 @@ export class LegalComponent implements OnInit, OnDestroy {
   private routeSubscription?: Subscription;
 
   constructor(
+    readonly analytics: AnalyticsService,
     private route: ActivatedRoute,
     private metaService: Meta,
     private canonicalService: CanonicalService,
@@ -132,6 +134,7 @@ export class LegalComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.routeSubscription?.unsubscribe();
+    this.metaService.removeTag("name='keywords'");
     this.ldJsonService.removeSchema();
   }
 }

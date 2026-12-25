@@ -65,7 +65,7 @@
 .about-hero {
   position: relative;
   height: 420px;
-  background-image: url('/images/about-hero.png');
+  background-image: url('/images/about-hero.webp');
   background-size: cover;
   background-position: center;
   display: flex;
@@ -143,6 +143,7 @@
 }
 
 .overview-image img {
+  height: auto;
   width: 100%;
   border-radius: 14px;
   box-shadow: 0 20px 40px rgba(3, 4, 94, 0.12);

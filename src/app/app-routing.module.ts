@@ -87,12 +87,12 @@ const routes: Routes = [
   {
     path: 'about',
     component: AboutComponent,
-    title: 'About Rapid Pharmaceuticals — WHO-GMP Medicines & PCD Franchise',
+    title: 'About Rapid Pharmaceuticals | Pharma Distributor Since 1997',
   },
   {
     path: 'products',
     loadComponent: () => import('./components/products/products.component').then(m => m.ProductsComponent),
-    title: 'Products - Rapid Pharmaceuticals',
+    title: 'Pharmaceutical Products & PCD Range | Rapid Pharmaceuticals',
   },
   {
     path: 'contact',
@@ -123,7 +123,7 @@ const routes: Routes = [
   {
     path: 'blogs',
     loadComponent: () => import('./components/blog-list/blog-list.component').then(m => m.BlogListComponent),
-    title: 'Blogs - Rapid Pharmaceuticals',
+    title: 'Pharma & PCD Franchise Blog | Rapid Pharmaceuticals',
   },
   {
     path: 'blogs/:slug',
@@ -134,7 +134,7 @@ const routes: Routes = [
   {
     path: 'pcd-pharma-franchise',
     loadComponent: () => import('./components/pcd-franchise/pcd-franchise.component').then(m => m.PcdFranchiseComponent),
-    title: 'Best PCD Pharma Franchise Company in India | Rapid Pharmaceuticals',
+    title: 'PCD Pharma Franchise in India | Rapid Pharmaceuticals',
   },
   {
     path: 'franchise',

@@ -11,9 +11,9 @@
   <!-- Blog Grid -->
   <section class="section-container">
     <div class="blog-grid">
-      <article class="blog-card animate-fade-in" *ngFor="let post of posts">
+      <article class="blog-card animate-fade-in" *ngFor="let post of posts; let first = first">
         <div class="card-image-wrapper">
-          <img [src]="post.imageUrl" [alt]="post.title" loading="lazy">
+          <img [rpImage]="post.imageUrl" sizes="(max-width: 803px) 92vw, (max-width: 1193px) 46vw, 374px" [alt]="post.title" [attr.loading]="first ? 'eager' : 'lazy'" decoding="async">
         </div>
         <div class="card-content">
           <div class="card-meta">

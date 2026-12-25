@@ -37,8 +37,9 @@ export const summariesById: Record<string, BlogSummary> = {
     imageUrl: '/blogs/how-to-build-trust-with-doctors-pharma-marketing.webp',
     excerpt:
       'Master the art of medical detailing. Learn actionable strategies to build trust with doctors, pharmacists, and hospital administrators to boost your franchise sales.',
+    seoTitle: 'How Medical Representatives Can Build Trust with Doctors',
     seoDescription:
-      'Learn proven marketing strategies and medical detailing tips to build trust with doctors and grow your PCD Pharma Franchise sales effectively.',
+      'Practical tips for medical representatives on discussing clinical evidence, answering questions about medicines and making the most of a short doctor visit.',
   },
   '4': {
     id: '4',
@@ -166,8 +167,9 @@ export const summariesById: Record<string, BlogSummary> = {
     imageUrl: '/blogs/azithromycin-500mg-tablet-uses-benefits-safety.webp',
     excerpt:
       'Learn about Azithromycin 500 mg tablet uses, how this macrolide antibiotic works, important safety considerations, and responsible antibiotic use.',
+    seoTitle: 'Azithromycin 500 mg Tablets: Uses, Side Effects and Precautions',
     seoDescription:
-      'Learn about Azithromycin 500 mg tablet uses, benefits, safety information, responsible antibiotic use, and AZIRAP-500 from Rapid Pharmaceuticals.',
+      'Learn which bacterial infections azithromycin may treat, common side effects of 500 mg tablets and what to discuss with your doctor before taking them.',
   },
   '14': {
     id: '14',
@@ -179,8 +181,9 @@ export const summariesById: Record<string, BlogSummary> = {
     imageUrl: '/blogs/cefixime-ceftriaxone-uses-benefits-cefimelt-range.webp',
     excerpt:
       'Compare Cefixime and Ceftriaxone, their common uses, key differences, oral versus injectable formulations, and the complete CEFIMELT range from Rapid Pharmaceuticals.',
+    seoTitle: 'Cefixime vs Ceftriaxone: Are They the Same? Uses and Differences',
     seoDescription:
-      'Learn the difference between Cefixime and Ceftriaxone, including oral vs injectable forms, common uses, and important antibiotic considerations.',
+      'Cefixime is taken by mouth and ceftriaxone is given by injection. Compare their uses and how doctors decide which antibiotic is appropriate.',
   },
   '15': {
     id: '15',

@@ -447,9 +447,9 @@
 
             <p>
                 <strong>Phone:</strong>
-                <a href="tel:+919530931538">+91 9530931538</a>
+                <a (click)="analytics.track('phone_click', 'Legal Page')" href="tel:+919530931538">+91 9530931538</a>
                 /
-                <a href="tel:+919530931539">+91 9530931539</a>
+                <a (click)="analytics.track('phone_click', 'Legal Page')" href="tel:+919530931539">+91 9530931539</a>
             </p>
 
             <p>

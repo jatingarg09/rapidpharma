@@ -1,3 +1,4 @@
+import { ResponsiveImageDirective } from '../../responsive-image.directive';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
@@ -133,6 +134,9 @@ const CATEGORY_META_DESC_MAP: Record<string, string> = {
   Capsules:
     'Explore pharmaceutical capsules and nutritional formulations from Rapid Pharmaceuticals for PCD Pharma Franchise and wholesale distribution in India.',
 
+  Drops:
+    'Browse oral drops from Rapid Pharmaceuticals. Check ingredients, pack sizes and MRP, and enquire about wholesale supply or a PCD pharma franchise.',
+
   'Eye Drops':
     'Explore ophthalmic eye drops from Rapid Pharmaceuticals for pharmaceutical wholesale distribution and PCD Pharma Franchise opportunities in India.',
 
@@ -225,7 +229,7 @@ const THERAPEUTIC_META_DESC_MAP: Record<string, string> = {
 
 @Component({
   standalone: true,
-  imports: [CommonModule, RouterModule, MatIconModule, FormsModule, MatFormFieldModule, MatInputModule, MatSelectModule],
+  imports: [ResponsiveImageDirective, CommonModule, RouterModule, MatIconModule, FormsModule, MatFormFieldModule, MatInputModule, MatSelectModule],
   selector: 'app-products',
   templateUrl: './products.component.html',
   styleUrls: ['./products.component.css'],
@@ -623,6 +627,7 @@ export class ProductsComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.metaService.removeTag("name='keywords'");
     this.ldJsonService.removeSchema();
   }
 

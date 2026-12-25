@@ -1,3 +1,4 @@
+import { AnalyticsService } from '../../services/analytics.service';
 import { isPlatformBrowser } from '@angular/common';
 import { Component, ElementRef, Inject, OnInit, PLATFORM_ID, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
@@ -5,7 +6,6 @@ import emailjs from 'emailjs-com';
 import { Meta } from '@angular/platform-browser';
 import { CanonicalService } from '../../services/canonicalService';
 
-declare let gtag: Function;
 
 @Component({
   selector: 'appcontact',
@@ -35,6 +35,7 @@ export class ContactComponent implements OnInit {
   showPopup = false; // Add popup flag
 
   constructor(
+    private analytics: AnalyticsService,
     private fb: FormBuilder,
     @Inject(PLATFORM_ID) private platformId: Object,
     private meta: Meta,
@@ -86,12 +87,7 @@ export class ContactComponent implements OnInit {
   }
 
   trackPhoneClick(): void {
-    if (isPlatformBrowser(this.platformId) && typeof gtag === 'function') {
-      gtag('event', 'phone_click', {
-        event_category: 'engagement',
-        event_label: 'Contact Page',
-      });
-    }
+    this.analytics.track('phone_click', 'Contact Page');
   }
 
   private revealError(): void {
@@ -115,6 +111,7 @@ export class ContactComponent implements OnInit {
       return;
     }
 
+    const sourcePage = this.analytics.sourcePage;
     this.sending = true;
     const timeoutError = new Error('EmailJS request timed out');
     let timer: number | undefined;
@@ -152,11 +149,6 @@ export class ContactComponent implements OnInit {
     this.submitted = false;
     this.showPopup = true;
     setTimeout(() => this.showPopup = false, 3000);
-    if (typeof gtag === 'function') {
-      gtag('event', 'contact_form_submit', {
-        event_category: 'engagement',
-        event_label: 'Contact Page',
-      });
-    }
+    this.analytics.track('contact_form_submit', 'Contact Page', sourcePage);
   }
 }
