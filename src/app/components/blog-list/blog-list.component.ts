@@ -1,3 +1,4 @@
+import { ResponsiveImageDirective } from '../../responsive-image.directive';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
@@ -9,7 +10,7 @@ import { CanonicalService } from '../../services/canonicalService';
 
 @Component({
   standalone: true,
-  imports: [CommonModule, RouterModule, MatIconModule],
+  imports: [ResponsiveImageDirective, CommonModule, RouterModule, MatIconModule],
   selector: 'app-blog-list',
   templateUrl: './blog-list.component.html',
   styleUrls: ['./blog-list.component.css'],

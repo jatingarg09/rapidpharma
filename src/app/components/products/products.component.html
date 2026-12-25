@@ -60,7 +60,7 @@
         [ngClass]="{ 'alt-background': i % 2 === 1 }">
 
         <!-- Image -->
-        <img class="product-image-large" [src]="product.imageUrl" alt="{{ product.name }}" [attr.loading]="i === 0 ? 'eager' : 'lazy'" decoding="async" />
+        <img class="product-image-large" [rpImage]="product.imageUrl" sizes="220px" alt="{{ product.name }}" [attr.loading]="i === 0 ? 'eager' : 'lazy'" decoding="async" />
 
         <!-- Product Details -->
         <div class="product-info">

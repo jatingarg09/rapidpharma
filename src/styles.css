@@ -1,3 +1,14 @@
+@import 'material-icons/iconfont/filled.css';
+
+/* Keep the original Roboto weights in one locally served variable font. */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 300 500;
+  font-display: swap;
+  src: url('@fontsource-variable/roboto/files/roboto-latin-wght-normal.woff2') format('woff2');
+}
+
 /* Global Design Tokens & Theme Variables (WCAG AAA Compliant) */
 :root {
   /* Brand Primary & Deep Accents */

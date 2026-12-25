@@ -25,7 +25,7 @@
 
   <!-- Featured Image -->
   <div class="featured-image-container animate-fade-in">
-    <img [src]="post.imageUrl" [alt]="post.title" class="featured-image" loading="eager" fetchpriority="high">
+    <img [rpImage]="post.imageUrl" sizes="(max-width: 1040px) 96vw, 1000px" [alt]="post.title" class="featured-image" loading="eager" fetchpriority="high">
   </div>
 
   <!-- Article Body -->

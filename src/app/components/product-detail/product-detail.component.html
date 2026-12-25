@@ -19,7 +19,7 @@
   <div class="product-main">
     <div class="product-gallery">
       <div class="main-image-container" [class.visual-aid-active]="selectedImageUrl === product.visualAidUrl">
-        <img [src]="selectedImageUrl" [alt]="selectedImageAlt" class="main-product-image" loading="eager" fetchpriority="high" />
+        <img [rpImage]="selectedImageUrl" sizes="(max-width: 768px) 280px, 340px" [alt]="selectedImageAlt" class="main-product-image" loading="eager" fetchpriority="high" />
         <a [href]="product.visualAidUrl" target="_blank" class="download-aid-btn"
           *ngIf="selectedImageUrl === product.visualAidUrl" title="Open Full-Resolution Visual Aid">
           <mat-icon>open_in_new</mat-icon> View Full-Res
@@ -42,7 +42,7 @@
       <div class="gallery-thumbnails" *ngIf="product.visualAidUrl">
         <div class="thumbnail-item" [class.active]="selectedImageUrl === product.imageUrl"
           (click)="selectImage('product')">
-          <img loading="lazy" decoding="async" [src]="product.imageUrl" [alt]="product.name" />
+          <img loading="lazy" decoding="async" [rpImage]="product.imageUrl" sizes="72px" [alt]="product.name" />
         </div>
         <div class="thumbnail-item" [class.active]="selectedImageUrl === product.visualAidUrl"
           (click)="selectImage('visualAid')">
@@ -426,7 +426,7 @@
     <div class="similar-grid">
       <a class="similar-card" *ngFor="let p of similarProducts" [routerLink]="['/products', p.slug]"
         [attr.aria-label]="'View details for ' + p.name">
-        <img [src]="p.imageUrl" [alt]="p.name + ' - ' + p.composition" loading="lazy" decoding="async" />
+        <img [rpImage]="p.imageUrl" sizes="150px" [alt]="p.name + ' - ' + p.composition" loading="lazy" decoding="async" />
         <h3>{{ p.name }}</h3>
         <p class="product-composition">{{ p.composition }}</p>
       </a>

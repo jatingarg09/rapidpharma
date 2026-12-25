@@ -1,3 +1,4 @@
+import { ResponsiveImageDirective } from '../../responsive-image.directive';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
@@ -11,7 +12,7 @@ import { LdJsonService } from '../../services/ld-json.service';
 
 @Component({
   standalone: true,
-  imports: [CommonModule, RouterModule, MatIconModule],
+  imports: [ResponsiveImageDirective, CommonModule, RouterModule, MatIconModule],
   selector: 'app-blog-detail',
   templateUrl: './blog-detail.component.html',
   styleUrls: ['./blog-detail.component.css'],

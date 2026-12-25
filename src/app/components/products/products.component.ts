@@ -1,3 +1,4 @@
+import { ResponsiveImageDirective } from '../../responsive-image.directive';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
@@ -228,7 +229,7 @@ const THERAPEUTIC_META_DESC_MAP: Record<string, string> = {
 
 @Component({
   standalone: true,
-  imports: [CommonModule, RouterModule, MatIconModule, FormsModule, MatFormFieldModule, MatInputModule, MatSelectModule],
+  imports: [ResponsiveImageDirective, CommonModule, RouterModule, MatIconModule, FormsModule, MatFormFieldModule, MatInputModule, MatSelectModule],
   selector: 'app-products',
   templateUrl: './products.component.html',
   styleUrls: ['./products.component.css'],

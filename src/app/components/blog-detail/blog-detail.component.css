@@ -1,21 +1,12 @@
 .blog-detail-container {
-  --navy: var(--rp-navy, #03045e);
-  --navy-dark: var(--rp-navy-dark, #02033b);
-  --cyan: var(--rp-blue-primary, #0077b6);
-  --cyan-vibrant: var(--rp-cyan-vibrant, #00b4d8);
-  --cyan-light: var(--rp-cyan-subtle, #e0f2fe);
-  --bg-light: var(--rp-slate-50, #f8fafc);
-  --white: #ffffff;
-  --text-main: var(--rp-slate-800, #1e293b);
-  --text-muted: var(--rp-slate-700, #334155);
-  background-color: var(--bg-light);
+  background-color: var(--rp-slate-50);
   min-height: 100vh;
   padding-bottom: 4rem;
 }
 
 /* --- Breadcrumb Navigation Bar --- */
 .breadcrumb-nav {
-  background: var(--white);
+  background: var(--rp-white);
   border-bottom: 1px solid var(--rp-slate-200, #e2e8f0);
   padding: 0.85rem 1.5rem;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
@@ -29,14 +20,14 @@
   flex-wrap: wrap;
   gap: 0.45rem;
   font-size: 0.92rem;
-  color: var(--text-muted);
+  color: var(--rp-slate-700);
 }
 
 .crumb-link {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  color: var(--cyan);
+  color: var(--rp-blue-primary);
   text-decoration: none;
   font-weight: 600;
   transition: color 0.2s ease;
@@ -51,7 +42,7 @@
 }
 
 .crumb-link:hover {
-  color: var(--navy);
+  color: var(--rp-navy);
   text-decoration: underline;
 }
 
@@ -66,7 +57,7 @@
 }
 
 .crumb-current {
-  color: var(--navy);
+  color: var(--rp-navy);
   font-weight: 700;
   max-width: 650px;
   overflow: hidden;
@@ -86,8 +77,8 @@
 
 /* --- Article Header --- */
 .article-header {
-  background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 50%, var(--cyan) 100%);
-  color: var(--white);
+  background: linear-gradient(135deg, var(--rp-navy-dark) 0%, var(--rp-navy) 50%, var(--rp-blue-primary) 100%);
+  color: var(--rp-white);
   padding: 4rem 2rem 5rem;
   text-align: center;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
@@ -159,19 +150,19 @@
 .article-content {
   font-size: 1.15rem;
   line-height: 1.9;
-  color: var(--text-main);
+  color: var(--rp-slate-800);
 }
 
 .article-content h2 {
   font-size: 2rem;
-  color: var(--navy);
+  color: var(--rp-navy);
   margin: 2.5rem 0 1rem;
   font-weight: 800;
 }
 
 .article-content h3 {
   font-size: 1.5rem;
-  color: var(--navy);
+  color: var(--rp-navy);
   margin: 2rem 0 1rem;
   font-weight: 700;
 }
@@ -190,7 +181,7 @@
 }
 
 .article-content a {
-  color: var(--cyan);
+  color: var(--rp-blue-primary);
   text-decoration: underline;
   text-underline-offset: 4px;
   font-weight: 600;
@@ -198,8 +189,8 @@
 }
 
 .article-content a:hover {
-  color: var(--navy);
-  text-decoration-color: var(--navy);
+  color: var(--rp-navy);
+  text-decoration-color: var(--rp-navy);
 }
 
 /* --- FAQ Section --- */
@@ -211,31 +202,31 @@
 
 .article-faqs h3 {
   font-size: 1.8rem;
-  color: var(--navy);
+  color: var(--rp-navy);
   margin-bottom: 1.5rem;
   font-weight: 800;
 }
 
 .faq-item {
   margin-bottom: 1.5rem;
-  background: var(--white);
+  background: var(--rp-white);
   padding: 1.5rem;
   border-radius: 12px;
-  border-left: 4px solid var(--cyan);
+  border-left: 4px solid var(--rp-blue-primary);
   border: 1px solid var(--rp-slate-200, #e2e8f0);
-  border-left: 4px solid var(--cyan);
+  border-left: 4px solid var(--rp-blue-primary);
   box-shadow: 0 4px 12px rgba(3, 4, 94, 0.04);
 }
 
 .faq-item h4 {
   font-size: 1.15rem;
-  color: var(--navy);
+  color: var(--rp-navy);
   margin-bottom: 0.5rem;
   font-weight: 700;
 }
 
 .faq-item p {
-  color: var(--text-main);
+  color: var(--rp-slate-800);
   line-height: 1.6;
   margin: 0;
 }
@@ -244,8 +235,8 @@
 .blog-cta {
   max-width: 800px;
   margin: 0 auto;
-  background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 50%, var(--cyan) 100%);
-  color: var(--white);
+  background: linear-gradient(135deg, var(--rp-navy-dark) 0%, var(--rp-navy) 50%, var(--rp-blue-primary) 100%);
+  color: var(--rp-white);
   padding: 3.5rem 2rem;
   border-radius: 1.25rem;
   text-align: center;
@@ -269,8 +260,8 @@
 /* --- Buttons --- */
 .btn-primary {
   display: inline-block;
-  background: linear-gradient(135deg, var(--cyan) 0%, var(--cyan-vibrant) 100%);
-  color: var(--navy-dark);
+  background: linear-gradient(135deg, var(--rp-blue-primary) 0%, var(--rp-cyan-vibrant) 100%);
+  color: var(--rp-navy-dark);
   padding: 1rem 2.5rem;
   font-size: 1.1rem;
   font-weight: 700;
@@ -283,7 +274,7 @@
 .btn-primary:hover {
   transform: translateY(-3px);
   box-shadow: 0 8px 25px rgba(0, 180, 216, 0.6);
-  color: var(--navy-dark);
+  color: var(--rp-navy-dark);
 }
 
 .glow-effect {
@@ -297,7 +288,7 @@
   left: -2px;
   right: -2px;
   bottom: -2px;
-  background: var(--cyan);
+  background: var(--rp-blue-primary);
   z-index: -1;
   filter: blur(10px);
   opacity: 0;

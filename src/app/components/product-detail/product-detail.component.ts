@@ -1,3 +1,4 @@
+import { ResponsiveImageDirective } from '../../responsive-image.directive';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
@@ -12,7 +13,7 @@ import { CATEGORY_SLUG_MAP, THERAPEUTIC_SLUG_MAP } from '../../data/product-cate
 
 @Component({
   standalone: true,
-  imports: [CommonModule, RouterModule, MatIconModule],
+  imports: [ResponsiveImageDirective, CommonModule, RouterModule, MatIconModule],
   selector: 'app-product-detail',
   templateUrl: './product-detail.component.html',
   styleUrls: ['./product-detail.component.css', './product-information.css', './product-resources.css'],
