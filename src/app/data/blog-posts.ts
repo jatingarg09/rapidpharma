@@ -277,15 +277,13 @@ export const blogPosts: BlogPost[] = [
   {
     ...summariesById['2'],
     content: `
-    <h2>Understanding Profit Margins in PCD Pharma Franchise Business</h2>
+    <h2>How much profit remains after franchise expenses?</h2>
 
     <p>
-      A PCD Pharma Franchise offers pharmaceutical distributors, medical
-      representatives and entrepreneurs an opportunity to establish their
-      own pharmaceutical distribution business. Understanding the profit
-      margin in a PCD Pharma Franchise is important when evaluating
-      product pricing, investment requirements and long-term business
-      opportunities.
+      In the example below, ₹15,000 in sales leaves ₹3,000 before tax.
+      Start with the actual selling price, then deduct purchase costs and
+      operating expenses. For the difference between markup and margin,
+      see the <a href="/blogs/pcd-pharma-franchise-profit-margin-guide">PCD pharma franchise profit margin formulas</a>.
     </p>
 
     <p>
@@ -1638,8 +1636,8 @@ export const blogPosts: BlogPost[] = [
 
       <p>
         Read our detailed guide on
-        <a href="/blogs/profit-margin-in-pcd-pharma-franchise-explained">
-          profit margins in PCD Pharma Franchise business
+        <a href="/blogs/pcd-pharma-franchise-profit-margin-guide">
+          PCD pharma franchise profit margin calculations
         </a>
         to understand gross profit, operating expenses,
         net profit, and practical financial calculations.
@@ -2451,14 +2449,12 @@ export const blogPosts: BlogPost[] = [
   {
     ...summariesById['13'],
     content: `
-    <h2>Introduction</h2>
+    <h2>What is azithromycin 500 mg used for?</h2>
     <p>
-      Azithromycin is a macrolide antibiotic prescribed by healthcare
-      professionals for certain susceptible bacterial infections when
-      clinically appropriate. It is widely recognized within modern
-      infection management and remains an important medicine in many
-      healthcare settings. Antibiotics should always be used under medical
-      supervision and according to approved prescribing information.
+      Doctors may prescribe azithromycin for certain bacterial infections,
+      including some respiratory infections. It does not treat viral colds
+      or flu. The 500 mg label describes the amount in each tablet.
+      Follow your prescriber’s instructions for how much to take and for how long.
     </p>
 
     <h2>What Is Azithromycin 500 mg?</h2>
@@ -2664,14 +2660,13 @@ export const blogPosts: BlogPost[] = [
     ...summariesById['14'],
     content: `
 
-<h2>Introduction</h2>
+<h2>Are cefixime and ceftriaxone the same antibiotic?</h2>
 
 <p>
-  Cefixime and Ceftriaxone are third-generation cephalosporin antibiotics
-  used to treat certain susceptible bacterial infections when clinically
-  appropriate. Although they belong to the same antibiotic class, they
-  differ in dosage forms, routes of administration, and clinical
-  applications.
+  <strong>No.</strong> Cefixime is taken by mouth as a tablet or liquid.
+  Ceftriaxone is given by injection. Both are third-generation
+  cephalosporins, but they are different medicines. Do not switch
+  between them without advice from your prescriber.
 </p>
 
 <p>
@@ -2908,9 +2903,9 @@ export const blogPosts: BlogPost[] = [
 </p>
 
 <p>
-  The CEFIMELT range includes multiple Cefixime and Ceftriaxone-based
-  formulations designed to support healthcare requirements across
-  different settings.
+  Distributors can check pack sizes in the <a href="/products">product catalogue</a>
+  and review <a href="/pcd-pharma-franchise">PCD franchise requirements</a>
+  for the CEFIMELT range.
 </p>
 
 <p>
@@ -2970,11 +2965,6 @@ export const blogPosts: BlogPost[] = [
         question: 'Which is better, Cefixime or Ceftriaxone?',
         answer:
           'The appropriate choice depends on the infection, patient characteristics, treatment setting, and healthcare professional assessment.',
-      },
-      {
-        question: 'What is the difference between Cefixime and Ceftriaxone?',
-        answer:
-          'Cefixime is an oral cephalosporin antibiotic available as tablets and suspension, while Ceftriaxone is administered by injection under healthcare professional supervision.',
       },
       {
         question: 'Why is responsible antibiotic use important?',
@@ -6013,12 +6003,19 @@ UTI Symptoms, Causes, Treatment and the Role of Nitrofurantoin
 
     <ul>
       <li>Antibiotics and anti-infective medicines</li>
-      <li>Gastrointestinal products</li>
+      <li>Gastrointestinal products such as
+        <a href="/products/dompant-sr-pantoprazole-domperidone-gerd">DOMPANT-SR</a> and
+        <a href="/products/esmorize-d-esomeprazole-domperidone-gerd">ESMORIZE-D capsules</a>
+      </li>
       <li>Pain management formulations</li>
       <li>Paediatric medicines</li>
-      <li>Nutraceuticals and nutritional supplements</li>
+      <li>Nutritional supplements such as
+        <a href="/products/d3now-nano-vitamin-d3-liquid-solution">D3NOW NANO oral solution</a>
+      </li>
       <li>Urology formulations</li>
-      <li>Women's healthcare products</li>
+      <li>Women's healthcare products such as
+        <a href="/products/uterap-ayurvedic-herbal-women-health-tonic">UTERAP herbal tonic</a>
+      </li>
       <li>General pharmaceutical products</li>
     </ul>
 
