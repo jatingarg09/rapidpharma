@@ -25,8 +25,9 @@ export const summariesById: Record<string, BlogSummary> = {
     imageUrl: '/blogs/profit-margin-in-pcd-pharma-franchise-explained.webp',
     excerpt:
       'An in-depth breakdown of the profit margins, ROI, and financial benefits of starting a PCD Pharma Franchise in your local district.',
+    seoTitle: 'PCD Pharma Franchise Costs: Pricing, Expenses and Net Profit',
     seoDescription:
-      'Understand the profit margin in a PCD Pharma Franchise business. Learn how to maximize your ROI with monopoly rights and a strong product portfolio.',
+      'Follow a ₹15,000 sales example to see how purchase costs, discounts and operating expenses affect a PCD pharma franchise’s net profit before tax.',
   },
   '3': {
     id: '3',
@@ -167,7 +168,7 @@ export const summariesById: Record<string, BlogSummary> = {
     imageUrl: '/blogs/azithromycin-500mg-tablet-uses-benefits-safety.webp',
     excerpt:
       'Learn about Azithromycin 500 mg tablet uses, how this macrolide antibiotic works, important safety considerations, and responsible antibiotic use.',
-    seoTitle: 'Azithromycin 500 mg Tablets: Uses, Side Effects and Precautions',
+    seoTitle: 'What Is Azithromycin 500 mg Used For? Side Effects and Safety',
     seoDescription:
       'Learn which bacterial infections azithromycin may treat, common side effects of 500 mg tablets and what to discuss with your doctor before taking them.',
   },
@@ -226,6 +227,7 @@ export const summariesById: Record<string, BlogSummary> = {
   '18': {
     id: '18',
     title: 'Nitrofurantoin Uses, Benefits, Side Effects and Safety Precautions',
+    seoTitle: 'Nitrofurantoin for UTIs: Uses, Side Effects and Precautions',
     slug: 'nitrofurantoin-uses-benefits-side-effects-safety',
     date: '2026-11-27',
     author: 'Rapid Pharmaceuticals Team',
@@ -258,8 +260,9 @@ export const summariesById: Record<string, BlogSummary> = {
     imageUrl: '/blogs/pcd-pharma-franchise-profit-margin-guide.webp',
     excerpt:
       'Understand PCD Pharma Franchise profit margins, gross and net profit calculations, investment requirements, operating expenses, and strategies for improving business profitability.',
+    seoTitle: 'PCD Pharma Franchise Profit Margin: Formula and Examples',
     seoDescription:
-      'Learn how to calculate PCD Pharma Franchise profit margins, understand business expenses, investment requirements, pricing, and profitability.',
+      'Calculate gross and net profit margins for a PCD pharma franchise. See why buying at ₹100 and selling at ₹150 gives a 50% markup but a 33.33% gross margin.',
   },
   '21': {
     id: '21',

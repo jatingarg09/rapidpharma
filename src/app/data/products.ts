@@ -73,10 +73,9 @@ export const products: Product[] = [
       'AZIRAP-500 - Azithromycin Dihydrate equivalent to Azithromycin 500mg Visual Aid',
 
     // SEO Optimization
-    metaTitle:
-      'AZIRAP-500 | Azithromycin 500mg Antibiotic Tablets - Rapid Pharmaceuticals',
+    metaTitle: 'AZIRAP-500 Azithromycin 500 mg Tablets | Rapid Pharmaceuticals',
     metaDescription:
-      'AZIRAP-500 is a macrolide antibiotic for respiratory and bacterial infections. Effective for pneumonia, bronchitis, UTIs. Available at low MRP ₹755. Get info now.',
+      'AZIRAP-500 contains azithromycin 500 mg per tablet. Review prescription information, precautions, MRP and the 10 × 3 blister pack from Rapid Pharmaceuticals.',
     keywords: [
       'azithromycin',
       'antibiotic tablet',
@@ -931,9 +930,9 @@ export const products: Product[] = [
     visualAidAlt: 'D3NOW - Vitamin D3 60000 IU Visual Aid',
 
     // SEO Optimization
-    metaTitle: 'D3NOW | Vitamin D3 60000 IU - Supplement - ₹1299',
+    metaTitle: 'D3NOW Vitamin D3 60,000 IU Capsules | Rapid Pharmaceuticals',
     metaDescription:
-      'D3NOW high-potency vitamin D3 60000 IU for vitamin D deficiency and bone health support. MRP ₹1299.',
+      'D3NOW capsules contain 60,000 IU of cholecalciferol (vitamin D3). Check the blister pack, MRP and precautions for this high-strength supplement.',
     keywords: [
       'vitamin D3',
       'D3 supplement',
@@ -1037,9 +1036,9 @@ export const products: Product[] = [
     visualAidAlt: 'D3NOW NANO - Vitamin D3 Oral Solution 60000 IU Visual Aid',
 
     // SEO Optimization
-    metaTitle: 'D3NOW NANO Vitamin D3 60000 IU Liquid - ₹320 | Rapid',
+    metaTitle: 'D3NOW NANO Vitamin D3 Oral Solution | 60,000 IU per 5 ml',
     metaDescription:
-      'D3NOW NANO Vitamin D3 60000 IU liquid solution for bone health and immunity. Easy nano formulation. MRP ₹320.',
+      'D3NOW NANO is a vitamin D3 oral solution with 60,000 IU per 5 ml. View composition, MRP and precautions for the pack of four 5 ml shots.',
     keywords: [
       'vitamin d3 liquid',
       'cholecalciferol',
@@ -1464,9 +1463,9 @@ export const products: Product[] = [
       'DOMPANT-SR - Pantoprazole Sodium (EC) + Domperidone (SR) Visual Aid',
 
     // SEO Optimization
-    metaTitle: 'DOMPANT-SR Pantoprazole + Domperidone - ₹1100',
+    metaTitle: 'DOMPANT-SR Capsules | Pantoprazole 40 mg + Domperidone 30 mg',
     metaDescription:
-      'DOMPANT-SR for GERD and acidity with Pantoprazole & Domperidone combination SR. MRP ₹1100. Relief.',
+      'DOMPANT-SR combines enteric-coated pantoprazole 40 mg and sustained-release domperidone 30 mg. Check the 10 × 10 pack, MRP and precautions.',
     keywords: [
       'pantoprazole',
       'domperidone',
@@ -1568,9 +1567,9 @@ export const products: Product[] = [
       'ESMORIZE-D - Esomeprazole (EC) + Domperidone (SR) Visual Aid',
 
     // SEO Optimization
-    metaTitle: 'ESMORIZE-D | Esomeprazole + Domperidone for GERD - ₹1100',
+    metaTitle: 'ESMORIZE-D Capsules | Esomeprazole 40 mg + Domperidone 30 mg',
     metaDescription:
-      'ESMORIZE-D powerful combination for severe GERD with esomeprazole & domperidone. MRP ₹1100. Fast relief.',
+      'ESMORIZE-D contains enteric-coated esomeprazole 40 mg and sustained-release domperidone 30 mg. View the 10 × 10 pack, MRP and precautions.',
     keywords: [
       'esomeprazole',
       'domperidone',
@@ -1672,10 +1671,9 @@ export const products: Product[] = [
     visualAidAlt: 'ESMORIZE-LSR - Esomeprazole + Levosulpiride Visual Aid',
 
     // SEO Optimization
-    metaTitle:
-      'ESMORIZE-LSR | Esomeprazole + Levosulpiride GERD Relief - ₹1900',
+    metaTitle: 'ESMORIZE-LSR Capsules | Esomeprazole 40 mg + Levosulpiride 25 mg',
     metaDescription:
-      'ESMORIZE-LSR advanced formula combining esomeprazole and levosulpiride for severe GERD, gastroparesis and chronic dyspepsia. MRP ₹1900.',
+      'Check the composition, precautions and MRP of ESMORIZE-LSR capsules with esomeprazole 40 mg and levosulpiride 25 mg, supplied in a 10 × 10 pack.',
     keywords: [
       'esomeprazole',
       'levosulpiride',
@@ -7277,10 +7275,9 @@ export const products: Product[] = [
     visualAidAlt: 'UTERAP - Ayurvedic Uterine Tonic Visual Aid',
 
     // SEO Optimization
-    metaTitle:
-      'UTERAP | Ayurvedic Uterine Health Tonic - Rapid Pharmaceuticals',
+    metaTitle: 'UTERAP Ayurvedic Uterine Tonic 200 ml | Rapid Pharmaceuticals',
     metaDescription:
-      'UTERAP Ayurvedic uterine tonic formulated with herbal extracts like Ashok, Lodhra, and Shatavari for menstrual regularity and female wellness. MRP ₹190.',
+      'UTERAP is a 200 ml Ayurvedic uterine tonic. Review its herbal ingredients, pack details, MRP and precautions, or enquire about wholesale supply.',
     keywords: [
       'uterap',
       'uterine tonic',
@@ -8398,10 +8395,9 @@ export const products: Product[] = [
       'RAPINOVA DROPS Multivitamin Multimineral L-Lysine and Biotin Visual Aid',
 
     // SEO Optimization
-    metaTitle:
-      'RAPINOVA Drops | Multivitamin, Multiminerals, L-Lysine & Biotin Drops',
+    metaTitle: 'RAPINOVA Drops 30 ml | Multivitamins, L-Lysine and Biotin',
     metaDescription:
-      'RAPINOVA Drops is a pediatric multivitamin, multimineral, L-Lysine and Biotin supplement that supports healthy growth, appetite, immunity, cognitive development and overall nutrition in infants and children. Available in 30ml dropper bottle from Rapid Pharmaceuticals.',
+      'RAPINOVA Drops come in a 30 ml bottle with a dropper. Review the vitamins, minerals, L-lysine and biotin per ml, plus MRP and precautions.',
     keywords: [
       'rapinova drops',
       'multivitamin drops',
