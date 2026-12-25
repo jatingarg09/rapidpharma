@@ -1,6 +1,6 @@
+import { AnalyticsService } from '../../services/analytics.service';
 import { Component } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
-declare let gtag: Function;
 
 @Component({
   selector: 'app-header',
@@ -9,7 +9,7 @@ declare let gtag: Function;
 })
 export class HeaderComponent {
   menuOpen = false;
-  constructor(private router: Router) {
+  constructor(private router: Router, private analytics: AnalyticsService) {
     this.router.events.subscribe((event) => {
       if (event instanceof NavigationEnd) {
         this.menuOpen = false;
@@ -22,11 +22,6 @@ export class HeaderComponent {
   }
 
   trackCall(): void {
-    if (typeof gtag === 'function') {
-      gtag('event', 'phone_click', {
-        event_category: 'engagement',
-        event_label: 'Header Call',
-      });
-    }
+    this.analytics.track('phone_click', 'Header Call');
   }
 }

@@ -29,10 +29,13 @@ server.get('*.*', express.static(distFolder, {
   index: false,
   redirect: false,
   setHeaders(res, file) {
-    const hashed = /-[A-Z0-9]{8}\.(js|css)$/.test(file);
+    const hashed = /-[A-Z0-9]{8}\.(js|css|woff2?)$/.test(file);
+    // Image filenames can be reused. Limit staleness to a day and retain ETags.
+    const image = /\.(webp|avif|png|jpe?g|svg)$/i.test(file);
     res.setHeader('Cache-Control', hashed
       ? 'public, max-age=31536000, immutable'
-      : 'public, max-age=0, must-revalidate');
+      : image ? 'public, max-age=86400, must-revalidate'
+              : 'public, max-age=0, must-revalidate');
   },
 }));
 

@@ -74,12 +74,13 @@
     function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
 
-    gtag('config', 'G-3BLCMKNGZT');
+    // Angular configures GA4 after the first validated route is available.
 
     // Defer actual GA script load
     setTimeout(function () {
       var script = document.createElement('script');
       script.async = true;
+      script.referrerPolicy = 'no-referrer';
       script.src = 'https://www.googletagmanager.com/gtag/js?id=G-3BLCMKNGZT';
       document.head.appendChild(script);
     }, 3500);

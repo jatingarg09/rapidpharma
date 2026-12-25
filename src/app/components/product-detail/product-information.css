@@ -345,3 +345,13 @@
   color: var(--rp-slate-500);
   font-size: 0.88rem;
 }
+
+.composition-article {
+  color: inherit;
+  text-decoration: none;
+}
+
+.composition-article:hover,
+.composition-article:focus-visible {
+  text-decoration: underline;
+}

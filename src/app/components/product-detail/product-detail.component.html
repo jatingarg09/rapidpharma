@@ -158,7 +158,13 @@
             </tr>
             <tr>
               <th scope="row">Generic Salt / Composition</th>
-              <td>{{ product.composition }}</td>
+              <td>
+                @if (compositionArticle) {
+                  <a class="composition-article" [routerLink]="['/blogs', compositionArticle]">{{ product.composition }}</a>
+                } @else {
+                  {{ product.composition }}
+                }
+              </td>
             </tr>
             <tr>
               <th scope="row">Dosage Form & Category</th>
