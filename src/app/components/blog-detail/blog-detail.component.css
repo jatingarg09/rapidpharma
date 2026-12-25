@@ -188,6 +188,15 @@
   transition: color 0.3s ease, text-decoration-color 0.3s ease;
 }
 
+.article-content a[title][href^="/products/"] {
+  font-weight: inherit;
+}
+
+.article-content a[title][href^="/products/"]:not(:hover):not(:focus-visible) {
+  color: inherit;
+  text-decoration: none;
+}
+
 .article-content a:hover {
   color: var(--rp-navy);
   text-decoration-color: var(--rp-navy);

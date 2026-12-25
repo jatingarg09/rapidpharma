@@ -4,7 +4,7 @@
   "outputDirectory": "dist/rapid-pharmaceuticals/browser",
   "routes": [
     {
-      "src": "/((?:main|polyfills|chunk)-[A-Z0-9]+[.]js)",
+      "src": "^/((?:main|polyfills|chunk)-[A-Z0-9]+[.]js|styles-[A-Z0-9]{8}[.]css|media/[a-zA-Z0-9_-]+-[A-Z0-9]{8}[.]woff2?)$",
       "dest": "/$1",
       "headers": {
         "Cache-Control": "public, max-age=31536000, immutable"

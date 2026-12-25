@@ -12,6 +12,14 @@ import { LdJsonService } from '../../services/ld-json.service';
 import { Subscription } from 'rxjs';
 import { CATEGORY_SLUG_MAP, THERAPEUTIC_SLUG_MAP } from '../../data/product-category.config';
 
+// Related catalog entries across dosage forms or classifications. These are
+// portfolio links, not advice to substitute one medicine for another.
+const relatedCodes = new Map<string, string>([
+  ['RPH-PFC-SYP200', 'RPH-PRO-FC-IRON'], // PRO FC syrup and tablets
+  ['RPH-CFD-DCC', 'RPH-MON-LEV-10'], // Respiratory range
+  ['RPH-RPB-CAP', 'RPH-ZYM-50-10'], // Digestive health
+]);
+
 // Link only formulations covered by a published article.
 const compositionArticles = new Map<string, string>([
   ['AZIRAP-500', 'azithromycin-500mg-tablet-uses-benefits-safety'],
@@ -83,9 +91,11 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
     const byMedicalCategory = candidates.filter(p =>
       found.medicalCategory && p.medicalCategory === found.medicalCategory
     );
+    const relatedCode = found.productCode && relatedCodes.get(found.productCode);
+    const related = relatedCode ? candidates.filter(p => p.productCode === relatedCode) : [];
     // Keep the existing number of card slots and prioritize therapeutic relevance.
     const slots = Math.min(4, sameTherapy.length + sameForm.length);
-    this.similarProducts = [...new Set([...sameTherapy, ...byMedicalCategory, ...sameForm])].slice(0, slots);
+    this.similarProducts = [...new Set([...sameTherapy, ...byMedicalCategory, ...related, ...sameForm])].slice(0, slots);
 
     // 3) Always set meta tags (works server-side)
     this.setMetaTags();
