@@ -123,7 +123,7 @@ const THERAPEUTIC_DESC_MAP: { [key: string]: string } = {
 
 const CATEGORY_META_DESC_MAP: Record<string, string> = {
   Tablets:
-    'Explore pharmaceutical tablets from WHO-GMP manufacturing partners. Rapid Pharmaceuticals offers PCD Pharma Franchise and wholesale distribution in India.',
+    'Compare tablet strengths, compositions, pack sizes and MRPs from WHO-GMP manufacturing partners. Explore PCD franchise and wholesale options in India.',
 
   Injections:
     'Explore pharmaceutical injections from WHO-GMP manufacturing partners for PCD Pharma Franchise and wholesale distribution with Rapid Pharmaceuticals.',

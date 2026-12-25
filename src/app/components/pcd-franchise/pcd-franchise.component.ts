@@ -579,7 +579,7 @@ export class PcdFranchiseComponent implements OnInit, OnDestroy {
 
   updateSEO(location?: Location, district?: string): void {
     const baseTitle =
-      'PCD Pharma Franchise in India | Rapid Pharmaceuticals';
+      'PCD Pharma Franchise in India: Costs, Documents & District Rights';
     const baseDesc =
       'Explore district rights, investment needs and the drug licence and GST documents required for a PCD pharma franchise with Rapid Pharmaceuticals.';
 

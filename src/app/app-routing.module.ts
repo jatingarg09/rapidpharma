@@ -134,7 +134,7 @@ const routes: Routes = [
   {
     path: 'pcd-pharma-franchise',
     loadComponent: () => import('./components/pcd-franchise/pcd-franchise.component').then(m => m.PcdFranchiseComponent),
-    title: 'PCD Pharma Franchise in India | Rapid Pharmaceuticals',
+    title: 'PCD Pharma Franchise in India: Costs, Documents & District Rights',
   },
   {
     path: 'franchise',
