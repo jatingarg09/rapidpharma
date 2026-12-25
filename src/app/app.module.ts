@@ -1,3 +1,4 @@
+import { ResponsiveImageDirective } from './responsive-image.directive';
 import { NgModule } from '@angular/core';
 import { BrowserModule, provideClientHydration, withEventReplay } from '@angular/platform-browser';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -27,6 +28,7 @@ import { LegalComponent } from './components/legal/legal.component';
     LegalComponent
   ],
   imports: [
+    ResponsiveImageDirective,
     BrowserModule,
     FormsModule,
     AppRoutingModule,

@@ -39,7 +39,7 @@ export interface ProductDosageCategory {
   imports: [CommonModule, RouterModule, MatIconModule],
   selector: 'app-pcd-franchise',
   templateUrl: './pcd-franchise.component.html',
-  styleUrls: ['./pcd-franchise.component.css'],
+  styleUrls: ['./pcd-franchise.component.css', './locations.css'],
 })
 export class PcdFranchiseComponent implements OnInit, OnDestroy {
   locations: Location[] = [
@@ -440,6 +440,7 @@ export class PcdFranchiseComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.meta.removeTag("name='keywords'");
     this.ldJsonService.removeSchema();
   }
 
@@ -578,9 +579,9 @@ export class PcdFranchiseComponent implements OnInit, OnDestroy {
 
   updateSEO(location?: Location, district?: string): void {
     const baseTitle =
-      'PCD Pharma Franchise in India | Monopoly Rights | Rapid Pharmaceuticals';
+      'PCD Pharma Franchise in India | Rapid Pharmaceuticals';
     const baseDesc =
-      'Expand your business with Rapid Pharmaceuticals, a top PCD Pharma Franchise Company in India. 150+ WHO-GMP certified medicines, monopoly rights & full marketing support.';
+      'Explore district rights, investment needs and the drug licence and GST documents required for a PCD pharma franchise with Rapid Pharmaceuticals.';
 
     let title = baseTitle;
     let description = baseDesc;

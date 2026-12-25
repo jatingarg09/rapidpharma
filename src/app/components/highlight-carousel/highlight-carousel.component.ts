@@ -1,7 +1,10 @@
 import { isPlatformBrowser } from '@angular/common';
 import {
   Component,
-  OnInit,
+  AfterViewInit,
+  ElementRef,
+  ViewChild,
+  NgZone,
   OnDestroy,
   Inject,
   PLATFORM_ID,
@@ -12,11 +15,17 @@ import {
   templateUrl: './highlight-carousel.component.html',
   styleUrls: ['./highlight-carousel.component.css'],
 })
-export class HighlightCarouselComponent implements OnInit, OnDestroy {
+export class HighlightCarouselComponent implements AfterViewInit, OnDestroy {
   currentSlide = 0;
-  intervalId: any;
+  @ViewChild('carousel') private carousel!: ElementRef<HTMLElement>;
+  readonly requested = new Set([0]);
+  private observer?: IntersectionObserver;
+  private visible = false;
+  private motion?: MediaQueryList;
+  private warmup?: number;
+  private rotation?: number;
 
-  constructor(@Inject(PLATFORM_ID) private platformId: Object) {}
+  constructor(@Inject(PLATFORM_ID) private platformId: Object, private zone: NgZone) {}
 
   slides = [
     {
@@ -45,23 +54,52 @@ export class HighlightCarouselComponent implements OnInit, OnDestroy {
     },
   ];
 
-  ngOnInit(): void {
-    if (isPlatformBrowser(this.platformId)) {
-      this.intervalId = setInterval(() => {
-        this.nextSlide();
-      }, 5000);
-    }
+  ngAfterViewInit(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+
+    this.zone.runOutsideAngular(() => {
+      this.motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      this.motion.addEventListener('change', this.schedule);
+      document.addEventListener('visibilitychange', this.schedule);
+      this.observer = new IntersectionObserver(([entry]) => {
+        this.visible = entry.isIntersecting;
+        this.schedule();
+      });
+      this.observer.observe(this.carousel.nativeElement);
+    });
+  }
+
+  private stop(): void {
+    window.clearTimeout(this.warmup);
+    window.clearTimeout(this.rotation);
+  }
+
+  private schedule = (): void => {
+    this.stop();
+    if (!this.visible || document.hidden || this.motion?.matches) return;
+
+    // Give the first paint priority, then prepare only the next slide.
+    const next = (this.currentSlide + 1) % this.slides.length;
+    this.zone.runOutsideAngular(() => {
+      if (!this.requested.has(next)) {
+        this.warmup = window.setTimeout(() => this.zone.run(() => this.requested.add(next)), 3000);
+      }
+      this.rotation = window.setTimeout(() => this.zone.run(() => this.goToSlide(next)), 5000);
+    });
+  };
+
+  goToSlide(index: number): void {
+    this.requested.add(index);
+    this.currentSlide = index;
+    this.schedule();
   }
 
   ngOnDestroy(): void {
-    if (this.intervalId) clearInterval(this.intervalId);
-  }
-
-  nextSlide() {
-    this.currentSlide = (this.currentSlide + 1) % this.slides.length;
-  }
-
-  goToSlide(index: number) {
-    this.currentSlide = index;
+    if (!isPlatformBrowser(this.platformId)) return;
+    this.visible = false;
+    this.stop();
+    this.observer?.disconnect();
+    this.motion?.removeEventListener('change', this.schedule);
+    document.removeEventListener('visibilitychange', this.schedule);
   }
 }

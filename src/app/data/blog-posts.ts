@@ -8,6 +8,7 @@ export interface BlogPost {
   author: string;
   imageUrl: string;
   excerpt: string;
+  seoTitle?: string;
   seoDescription: string;
   content: string;
   faqs?: { question: string; answer: string }[];
@@ -102,7 +103,7 @@ export const blogPosts: BlogPost[] = [
 
       <p>
         Our portfolio includes tablets, capsules, injections,
-        syrups, suspensions, eye drops and other pharmaceutical
+        syrups, suspensions, <a href="/products/visqura-gel-dry-eye-lubricant-ophthalmic" title="VISQURA GEL">eye drops</a> and other pharmaceutical
         dosage forms.
         Explore our <a href="/products">complete pharmaceutical product catalogue</a>
         for detailed product information.
@@ -1272,7 +1273,7 @@ export const blogPosts: BlogPost[] = [
       <p>
         Rapid Pharmaceuticals offers a diversified portfolio
         covering pharmaceutical medicines, nutritional
-        supplements, probiotics, and herbal healthcare
+        supplements, <a href="/products/rapibiotic-multistrain-prebiotic-probiotic-capsules" title="RAPIBIOTIC">probiotics</a>, and herbal healthcare
         formulations.
       </p>
 
@@ -1981,7 +1982,7 @@ export const blogPosts: BlogPost[] = [
 
       <p>
         Our pharmaceutical portfolio includes tablets, capsules,
-        injections, syrups, suspensions, eye drops, and other
+        injections, syrups, suspensions, <a href="/products/visqura-gel-dry-eye-lubricant-ophthalmic" title="VISQURA GEL">eye drops</a>, and other
         pharmaceutical dosage forms.
         Explore our
         <a href="/products">complete pharmaceutical product range</a>

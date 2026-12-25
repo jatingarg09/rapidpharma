@@ -35,7 +35,7 @@
         </div>
       </div>
       <div class="hero-image-wrapper">
-        <img src="/pcd1.webp" alt="PCD Pharma Franchise by Rapid Pharmaceuticals" class="floating-img" loading="eager"
+        <img src="/pcd1.webp" alt="PCD Pharma Franchise by Rapid Pharmaceuticals" class="floating-img" width="1008" height="505" loading="eager"
           fetchpriority="high" />
       </div>
     </section>
@@ -156,7 +156,7 @@
         <a class="premium-card" *ngFor="let location of locations"
           [routerLink]="['/pcd-pharma-franchise-in-' + location.slug]">
           <div class="card-image-wrapper">
-            <img loading="lazy" [src]="location.image"
+            <img loading="lazy" decoding="async" [src]="location.image"
               [alt]="'PCD Pharma Franchise in ' + location.name + ' - Rapid Pharmaceuticals'" />
             <div class="card-overlay"></div>
           </div>
@@ -345,7 +345,7 @@
     <!-- State Hero Banner -->
     <section class="state-hero">
       <div class="state-hero-bg">
-        <img loading="lazy" [src]="selectedLocation.image" [alt]="'PCD Pharma Franchise in ' + selectedLocation.name" />
+        <img loading="eager" [src]="selectedLocation.image" [alt]="'PCD Pharma Franchise in ' + selectedLocation.name" />
         <div class="state-hero-overlay"></div>
       </div>
       <div class="state-hero-content">
@@ -566,7 +566,7 @@
     <!-- District Hero Banner -->
     <section class="state-hero district-hero">
       <div class="state-hero-bg">
-        <img loading="lazy" src="/pcddistrict.webp" [alt]="'PCD Pharma Franchise in ' + selectedDistrict" />
+        <img loading="eager" src="/pcddistrict.webp" [alt]="'PCD Pharma Franchise in ' + selectedDistrict" />
         <div class="state-hero-overlay"></div>
       </div>
       <div class="state-hero-content">

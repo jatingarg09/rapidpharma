@@ -1,22 +1,13 @@
 .blog-container {
-  --navy: var(--rp-navy, #03045e);
-  --navy-dark: var(--rp-navy-dark, #02033b);
-  --cyan: var(--rp-blue-primary, #0077b6);
-  --cyan-vibrant: var(--rp-cyan-vibrant, #00b4d8);
-  --cyan-light: var(--rp-cyan-subtle, #e0f2fe);
-  --bg-light: var(--rp-slate-50, #f8fafc);
-  --white: #ffffff;
-  --text-main: var(--rp-slate-800, #1e293b);
-  --text-muted: var(--rp-slate-700, #334155);
-  background-color: var(--bg-light);
+  background-color: var(--rp-slate-50);
   min-height: 100vh;
   padding-bottom: 4rem;
 }
 
 /* --- Hero Section --- */
 .blog-hero {
-  background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 50%, var(--cyan) 100%);
-  color: var(--white);
+  background: linear-gradient(135deg, var(--rp-navy-dark) 0%, var(--rp-navy) 50%, var(--rp-blue-primary) 100%);
+  color: var(--rp-white);
   padding: 5rem 2rem 4rem;
   text-align: center;
   position: relative;
@@ -73,7 +64,7 @@
 
 /* --- Blog Card --- */
 .blog-card {
-  background: var(--white);
+  background: var(--rp-white);
   border-radius: 14px;
   overflow: hidden;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
@@ -86,7 +77,7 @@
 .blog-card:hover {
   transform: translateY(-8px);
   box-shadow: 0 16px 32px rgba(3, 4, 94, 0.1);
-  border-color: var(--cyan);
+  border-color: var(--rp-blue-primary);
 }
 
 .card-image-wrapper {
@@ -118,7 +109,7 @@
   gap: 1rem;
   margin-bottom: 1rem;
   font-size: 0.9rem;
-  color: var(--text-muted);
+  color: var(--rp-slate-700);
   font-weight: 500;
 }
 
@@ -132,7 +123,7 @@
   font-size: 1.1rem;
   width: 18px;
   height: 18px;
-  color: var(--cyan);
+  color: var(--rp-blue-primary);
 }
 
 .card-title {
@@ -143,17 +134,17 @@
 }
 
 .card-title a {
-  color: var(--navy);
+  color: var(--rp-navy);
   text-decoration: none;
   transition: color 0.3s;
 }
 
 .card-title a:hover {
-  color: var(--cyan);
+  color: var(--rp-blue-primary);
 }
 
 .card-excerpt {
-  color: var(--text-main);
+  color: var(--rp-slate-800);
   line-height: 1.65;
   margin-bottom: 2rem;
   font-size: 0.95rem;
@@ -163,7 +154,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  color: var(--navy);
+  color: var(--rp-navy);
   font-weight: 700;
   text-decoration: none;
   transition: color 0.3s;
@@ -179,7 +170,7 @@
 }
 
 .btn-read-more:hover {
-  color: var(--cyan);
+  color: var(--rp-blue-primary);
 }
 
 .btn-read-more:hover mat-icon {
